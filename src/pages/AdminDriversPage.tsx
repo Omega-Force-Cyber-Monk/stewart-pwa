@@ -226,7 +226,14 @@ export default function AdminDriversPage() {
                                 {(driver.user.name || driver.user.email || "?").slice(0, 2).toUpperCase()}
                               </span>
                             )}
-                            <span className="font-medium text-slate-800">{driver.user.name || "—"}</span>
+                            <span className="flex flex-col">
+                              <span className="font-medium text-slate-800">{driver.user.name || "—"}</span>
+                              {(!driver.user.name || !driver.user.phone || driver.purchase?.hasPaidPurchase === false) && (
+                                <span className="text-xs text-amber-700">
+                                  {[!driver.user.name || !driver.user.phone ? "Identity incomplete" : null, driver.purchase?.hasPaidPurchase === false ? "No purchase" : null].filter(Boolean).join(" · ")}
+                                </span>
+                              )}
+                            </span>
                           </div>
                         </td>
                         <td className="px-6 py-4 text-slate-600">{driver.user.email}</td>
