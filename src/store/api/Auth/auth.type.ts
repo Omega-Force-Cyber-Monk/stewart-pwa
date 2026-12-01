@@ -1,6 +1,8 @@
 import type { User } from "../../features/auth/authSlice";
 
 export interface RegisterRequest {
+    name: string;
+    phone: string;
     email: string;
     password?: string;
     confirmPassword?: string;
