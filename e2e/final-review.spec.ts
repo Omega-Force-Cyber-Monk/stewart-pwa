@@ -299,6 +299,9 @@ for (const journey of [
     await expect.poll(() => verified).toBe(true);
     expect(registration?.email).toBe(email);
     expect(registration?.stripeSessionId).toBe(sessionId);
+    // Name/phone are optional; blank fields must be omitted, not sent as "".
+    expect(registration && 'name' in registration).toBe(false);
+    expect(registration && 'phone' in registration).toBe(false);
   });
 
   test(`${journey.category}: complete onboarding, dashboard, website, form, guides and returning login`, async ({ page }, testInfo) => {
@@ -340,6 +343,36 @@ for (const journey of [
     await expect(page).toHaveURL(/\/dashboard/);
   });
 }
+
+test('signup shows server validation errors next to the field they belong to', async ({ page }) => {
+  let attempts = 0;
+  await page.route('**/api/v1/**', async (route) => {
+    const endpoint = new URL(route.request().url()).pathname.replace('/api/v1', '');
+    if (endpoint === '/auth/register') {
+      attempts += 1;
+      return route.fulfill({ status: 400, json: { statusCode: 400, error: 'Bad Request', message: ['phone must be a valid phone number', 'name must be 120 characters or fewer'] } });
+    }
+    return route.fulfill({ json: { success: true, spanishPopupEnabled: false } });
+  });
+
+  await page.goto('/signup?session_id=cs_test_field_errors');
+  await page.locator('#fullName').fill('Mark');
+  await page.locator('#phone').fill('+1 239 555 0100');
+  await page.locator('#email').fill('mark@ridenaples.com');
+  await page.locator('#password').fill('Fixture-password-123!');
+  await page.locator('#confirmPassword').fill('Fixture-password-123!');
+  await page.getByRole('button', { name: /Sign up|Crear cuenta/i }).click();
+  await expect.poll(() => attempts).toBe(1);
+  await expect(page.locator('#phone-error')).toHaveText('Phone must be a valid phone number.');
+  await expect(page.locator('#phone')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#fullName-error')).toHaveText('Name must be 120 characters or fewer.');
+  await expect(page.locator('#email-error')).toHaveCount(0);
+  await expect(page.locator('#password-error')).toHaveCount(0);
+
+  // Editing the field clears its error.
+  await page.locator('#phone').fill('+1 239 555 0101');
+  await expect(page.locator('#phone-error')).toHaveCount(0);
+});
 
 test('Spanish resources, billing, support and settings share the dashboard language', async ({ page }) => {
   await fixtures(page, 'SPANISH');

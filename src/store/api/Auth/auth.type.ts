@@ -1,8 +1,10 @@
 import type { User } from "../../features/auth/authSlice";
 
 export interface RegisterRequest {
-    name: string;
-    phone: string;
+    /** Optional: omitted when blank; the server derives a name from the email. */
+    name?: string;
+    /** Optional mobile number. */
+    phone?: string;
     email: string;
     password?: string;
     confirmPassword?: string;

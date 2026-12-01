@@ -6,7 +6,7 @@ import {
   useVerifyRegistrationOtpMutation,
   useResendRegistrationOtpMutation,
 } from "../../store/api/Auth/auth.api";
-import type { RegisterRequest } from "../../store/api/Auth/auth.type";
+import { buildRegisterPayload, mapServerErrors, validateSignupForm, type SignupField, type SignupFieldErrors } from "./signupForm";
 import { AuthLayout } from "../../components/layout/AuthLayout";
 import { Loader2, Mail, Lock, Eye, EyeOff, AlertTriangle, KeyRound, CheckCircle, Phone, User as UserIcon } from "lucide-react";
 import { removeStorageValue, storageKeys } from "../../lib/storage";
@@ -41,6 +41,14 @@ export default function SignupPage() {
   const [devOtpCode, setDevOtpCode] = useState("");
 
   const [validationError, setValidationError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<SignupFieldErrors>({});
+  const clearFieldError = (field: SignupField) =>
+    setFieldErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
 
   const navigate = useNavigate();
 
@@ -60,26 +68,17 @@ export default function SignupPage() {
     e.preventDefault();
     setValidationError("");
 
-    if (!fullName.trim() || !phone.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) {
-      setValidationError("Please fill in all fields.");
-      return;
-    }
+    setFieldErrors({});
 
-    if (phone.replace(/\D/g, "").length < 7) {
-      setValidationError("Please enter a valid phone number.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setValidationError("Passwords do not match.");
+    const values = { fullName, phone, email, password, confirmPassword, sessionId };
+    const clientErrors = validateSignupForm(values);
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors);
       return;
     }
 
     try {
-      const payload: RegisterRequest = { name: fullName.trim(), phone: phone.trim(), email, password, confirmPassword };
-      if (sessionId) {
-        payload.stripeSessionId = sessionId;
-      }
+      const payload = buildRegisterPayload(values);
       const result = await registerRider(payload).unwrap();
       if (result.success) {
         if (result.delivery?.devOtp) {
@@ -88,6 +87,8 @@ export default function SignupPage() {
         setStep("verify-otp");
       }
     } catch (err) {
+      const data = (err as { data?: { message?: unknown } } | undefined)?.data;
+      setFieldErrors(mapServerErrors(data?.message).fieldErrors);
       console.error("Registration failed:", err);
     }
   };
@@ -135,11 +136,14 @@ export default function SignupPage() {
     if (!activeError) return "";
 
     if ("data" in activeError) {
-      const data = activeError.data as { message?: string | string[] };
-      if (Array.isArray(data.message)) {
-        return data.message[0];
+      const data = activeError.data as { message?: string | string[] } | undefined;
+      const { fieldErrors: serverFieldErrors, general } = mapServerErrors(data?.message);
+      if (general.length > 0) return general.join(" ");
+      // Field-specific problems are shown next to their inputs.
+      if (step === "register" && Object.keys(serverFieldErrors).length > 0) {
+        return "Please correct the highlighted fields.";
       }
-      return data.message || "Failed to complete the action. Please check inputs.";
+      return "Failed to complete the action. Please check inputs.";
     }
     return "Something went wrong. Please check your connection.";
   };
@@ -184,44 +188,52 @@ export default function SignupPage() {
 
             <div>
               <label htmlFor="fullName" className="block text-sm font-medium text-slate-300">
-                {t("Full name")}</label>
+                {t("Full name")} <span className="text-slate-500 font-normal">({t("optional")})</span></label>
               <div className="mt-2 relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <UserIcon className="size-5 text-slate-400" />
                 </div>
                 <input
                   id="fullName"
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  aria-describedby={fieldErrors.name ? "fullName-error" : undefined}
                   name="name"
                   type="text"
                   autoComplete="name"
-                  required
                   value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
+                  onChange={(e) => { setFullName(e.target.value); clearFieldError("name"); }}
                   placeholder="John Smith"
                   className="block w-full pl-10 pr-3 py-2.5 bg-brand-input border border-brand-border rounded-md text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
                 />
               </div>
+              {fieldErrors.name && (
+                <p id="fullName-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.name}</p>
+              )}
             </div>
 
             <div>
               <label htmlFor="phone" className="block text-sm font-medium text-slate-300">
-                {t("Mobile phone")}</label>
+                {t("Mobile phone")} <span className="text-slate-500 font-normal">({t("optional")})</span></label>
               <div className="mt-2 relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <Phone className="size-5 text-slate-400" />
                 </div>
                 <input
                   id="phone"
+                  aria-invalid={Boolean(fieldErrors.phone)}
+                  aria-describedby={fieldErrors.phone ? "phone-error" : undefined}
                   name="phone"
                   type="tel"
                   autoComplete="tel"
-                  required
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => { setPhone(e.target.value); clearFieldError("phone"); }}
                   placeholder="(239) 555-0100"
                   className="block w-full pl-10 pr-3 py-2.5 bg-brand-input border border-brand-border rounded-md text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
                 />
               </div>
+              {fieldErrors.phone && (
+                <p id="phone-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.phone}</p>
+              )}
             </div>
 
             <div>
@@ -233,16 +245,21 @@ export default function SignupPage() {
                 </div>
                 <input
                   id="email"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? "email-error" : undefined}
                   name="email"
                   type="email"
                   autoComplete="email"
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => { setEmail(e.target.value); clearFieldError("email"); }}
                   placeholder="name@example.com"
                   className="block w-full pl-10 pr-3 py-2.5 bg-brand-input border border-brand-border rounded-md text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
                 />
               </div>
+              {fieldErrors.email && (
+                <p id="email-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.email}</p>
+              )}
             </div>
 
             <div>
@@ -254,11 +271,13 @@ export default function SignupPage() {
                 </div>
                 <input
                   id="password"
+                  aria-invalid={Boolean(fieldErrors.password)}
+                  aria-describedby={fieldErrors.password ? "password-error" : undefined}
                   name="password"
                   type={showPassword ? "text" : "password"}
                   required
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => { setPassword(e.target.value); clearFieldError("password"); }}
                   placeholder="••••••••"
                   className="block w-full pl-10 pr-10 py-2.5 bg-brand-input border border-brand-border rounded-md text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
                 />
@@ -271,6 +290,9 @@ export default function SignupPage() {
                   {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
                 </button>
               </div>
+              {fieldErrors.password && (
+                <p id="password-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.password}</p>
+              )}
             </div>
 
             <div>
@@ -282,11 +304,13 @@ export default function SignupPage() {
                 </div>
                 <input
                   id="confirmPassword"
+                  aria-invalid={Boolean(fieldErrors.confirmPassword)}
+                  aria-describedby={fieldErrors.confirmPassword ? "confirmPassword-error" : undefined}
                   name="confirmPassword"
                   type={showConfirmPassword ? "text" : "password"}
                   required
                   value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  onChange={(e) => { setConfirmPassword(e.target.value); clearFieldError("confirmPassword"); }}
                   placeholder="••••••••"
                   className="block w-full pl-10 pr-10 py-2.5 bg-brand-input border border-brand-border rounded-md text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
                 />
@@ -299,6 +323,9 @@ export default function SignupPage() {
                   {showConfirmPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
                 </button>
               </div>
+              {fieldErrors.confirmPassword && (
+                <p id="confirmPassword-error" role="alert" className="mt-1.5 text-xs text-red-300">{fieldErrors.confirmPassword}</p>
+              )}
             </div>
 
             <div>
