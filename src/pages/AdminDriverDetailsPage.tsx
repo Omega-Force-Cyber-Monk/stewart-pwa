@@ -47,7 +47,9 @@ export default function AdminDriverDetailsPage() {
       await updateVerification({ id: driver.id, status: "APPROVED" }).unwrap();
     } catch (err) {
       console.error("Failed to approve driver:", err);
-      showAlert({ title: "Error", message: "Failed to approve driver.", type: "error" });
+      const data = (err as { data?: { message?: string | string[] } } | undefined)?.data;
+      const reason = Array.isArray(data?.message) ? data?.message[0] : data?.message;
+      showAlert({ title: "Cannot approve driver", message: reason || "Failed to approve driver.", type: "error" });
     }
   };
 
@@ -172,6 +174,31 @@ export default function AdminDriverDetailsPage() {
       <p className="rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">
         Approval Status is the Admin driver review. Pending means the review has not been completed; use Approve or Reject below to finish it. Pending does not itself block a paid, active customer from setup or dashboard access. Email verification, account status, and purchase access are checked separately.
       </p>
+      {/* Identity check: what Admin needs before approving */}
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        {[
+          { label: "Email verified", ok: Boolean(driver.user.isVerified), text: driver.user.isVerified ? "Yes" : "No" },
+          { label: "Full name", ok: Boolean(driver.user.name), text: driver.user.name || "Missing" },
+          { label: "Phone", ok: Boolean(driver.user.phone), text: driver.user.phone || "Missing" },
+          {
+            label: "Purchase",
+            ok: Boolean(driver.purchase?.hasPaidPurchase),
+            text: driver.purchase?.hasPaidPurchase
+              ? driver.purchase.addonPurchased ? "System + Done For You" : "System ($295)"
+              : "No purchase",
+          },
+        ].map((item) => (
+          <div key={item.label} className={cn("rounded-lg border p-3 text-sm", item.ok ? "border-green-100 bg-green-50 text-green-700" : "border-amber-200 bg-amber-50 text-amber-800")}>
+            <span className="block text-xs uppercase tracking-wide opacity-70">{item.label}</span>
+            <span className="font-medium break-words">{item.text}</span>
+          </div>
+        ))}
+      </div>
+      {(!driver.user.name || !driver.user.phone) && (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+          This account signed up without a full name or phone number (it registered with email only and has {driver.purchase?.hasPaidPurchase ? "a purchase" : "no purchase"}). It cannot be approved until the driver adds their name and phone.
+        </p>
+      )}
       {/* Cards Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Driver Information Card */}
