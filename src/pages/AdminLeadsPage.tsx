@@ -92,7 +92,11 @@ export default function LeadsPage() {
       showAlert({ title: "Guide SMS", message: "Retry requested.", type: "success" });
     } catch (error) {
       console.error("Failed to retry guide SMS:", error);
-      showAlert({ title: "Error", message: "Failed to retry guide SMS.", type: "error" });
+      // Show the server's reason (e.g. Twilio not configured, invalid number)
+      // instead of a generic message so Admin knows what to fix.
+      const data = (error as { data?: { message?: string | string[] } } | undefined)?.data;
+      const reason = Array.isArray(data?.message) ? data?.message[0] : data?.message;
+      showAlert({ title: "Guide SMS not sent", message: reason || "Failed to retry guide SMS.", type: "error" });
     }
   };
 

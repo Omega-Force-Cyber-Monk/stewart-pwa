@@ -120,7 +120,7 @@ export default function AdminBillingsPage() {
                 onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
                 className="px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-sm text-slate-700"
               >
-                <option value="">All payment statuses</option>
+                <option value="">Paid &amp; failed (default)</option>
                 <option value="pending">Pending</option>
                 <option value="paid">Paid</option>
                 <option value="failed">Failed</option>

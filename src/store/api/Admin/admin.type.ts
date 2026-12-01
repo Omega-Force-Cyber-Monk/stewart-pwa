@@ -116,6 +116,12 @@ export interface Driver {
   serviceArea: DriverServiceArea;
   setup: DriverSetup;
   referralCard: DriverReferralCard;
+  purchase?: {
+    basePurchased: boolean;
+    addonPurchased: boolean;
+    hasPaidPurchase: boolean;
+    purchaseDate: string | null;
+  };
 }
 
 export interface DriverVerificationResponse {

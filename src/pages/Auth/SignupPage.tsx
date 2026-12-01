@@ -8,7 +8,7 @@ import {
 } from "../../store/api/Auth/auth.api";
 import type { RegisterRequest } from "../../store/api/Auth/auth.type";
 import { AuthLayout } from "../../components/layout/AuthLayout";
-import { Loader2, Mail, Lock, Eye, EyeOff, AlertTriangle, KeyRound, CheckCircle } from "lucide-react";
+import { Loader2, Mail, Lock, Eye, EyeOff, AlertTriangle, KeyRound, CheckCircle, Phone, User as UserIcon } from "lucide-react";
 import { removeStorageValue, storageKeys } from "../../lib/storage";
 
 type SignupStep = "register" | "verify-otp" | "success";
@@ -28,6 +28,8 @@ export default function SignupPage() {
   }, [sessionId]);
 
   // Registration form state
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState(emailParam);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -58,8 +60,13 @@ export default function SignupPage() {
     e.preventDefault();
     setValidationError("");
 
-    if (!email.trim() || !password.trim() || !confirmPassword.trim()) {
+    if (!fullName.trim() || !phone.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) {
       setValidationError("Please fill in all fields.");
+      return;
+    }
+
+    if (phone.replace(/\D/g, "").length < 7) {
+      setValidationError("Please enter a valid phone number.");
       return;
     }
 
@@ -69,7 +76,7 @@ export default function SignupPage() {
     }
 
     try {
-      const payload: RegisterRequest = { email, password, confirmPassword };
+      const payload: RegisterRequest = { name: fullName.trim(), phone: phone.trim(), email, password, confirmPassword };
       if (sessionId) {
         payload.stripeSessionId = sessionId;
       }
@@ -174,6 +181,48 @@ export default function SignupPage() {
                 <span className="text-sm text-red-200 leading-snug">{errorMessage}</span>
               </div>
             )}
+
+            <div>
+              <label htmlFor="fullName" className="block text-sm font-medium text-slate-300">
+                {t("Full name")}</label>
+              <div className="mt-2 relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <UserIcon className="size-5 text-slate-400" />
+                </div>
+                <input
+                  id="fullName"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="John Smith"
+                  className="block w-full pl-10 pr-3 py-2.5 bg-brand-input border border-brand-border rounded-md text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-slate-300">
+                {t("Mobile phone")}</label>
+              <div className="mt-2 relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Phone className="size-5 text-slate-400" />
+                </div>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="(239) 555-0100"
+                  className="block w-full pl-10 pr-3 py-2.5 bg-brand-input border border-brand-border rounded-md text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
+                />
+              </div>
+            </div>
 
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-slate-300">
