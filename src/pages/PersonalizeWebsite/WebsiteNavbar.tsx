@@ -25,7 +25,7 @@ export function WebsiteNavbar({ businessName, businessPhone, logoUrl }: WebsiteN
               {businessName}
             </span>
             <span className="text-[10px] sm:text-xs text-green-500 font-bold tracking-wide mt-1 block uppercase">
-              {t("AIRPORT TRANSPORTATION")}</span>
+              {t("PRIVATE TRANSPORTATION")}</span>
           </div>
         </div>
 

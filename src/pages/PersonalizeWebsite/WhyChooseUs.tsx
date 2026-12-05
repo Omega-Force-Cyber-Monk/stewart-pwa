@@ -16,7 +16,7 @@ const reasons = [
   {
     icon: <Users className="w-7 h-7 text-green-400 shrink-0 stroke-[1.5]" />,
     title: "Professional Drivers",
-    desc: "Experienced airport transportation specialists.",
+    desc: "Experienced private transportation professionals.",
   },
   {
     icon: <DollarSign className="w-7 h-7 text-green-400 shrink-0 stroke-[1.5]" />,

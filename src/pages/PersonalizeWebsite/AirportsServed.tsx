@@ -26,7 +26,7 @@ export function AirportsServed({ airports = [] }: AirportsServedProps) {
         <div className="flex items-center justify-center gap-4 mb-12">
           <div className="w-8 h-0.5 bg-green-500 rounded-full"></div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-wide text-slate-800 uppercase">
-            {t("Airports We Serve")}</h2>
+            {t("Airports We Also Serve")}</h2>
           <div className="w-8 h-0.5 bg-green-500 rounded-full"></div>
         </div>
 

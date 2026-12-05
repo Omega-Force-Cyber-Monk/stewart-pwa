@@ -1,5 +1,6 @@
 import spanishLogo from "../assets/logo_standard.png";
 import { useState, useEffect } from "react";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { Link, useSearchParams } from "react-router-dom";
 import { Menu, X, Plane } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -50,6 +51,10 @@ export default function SpanishPage() {
 }
 
 function SpanishContent() {
+  usePageMeta(
+    "QuitTheApp en Español | Inicia tu negocio de transporte privado",
+    "Inicia tu propio negocio de transporte privado con QuitTheApp: un sitio web profesional de reservas, tarjetas de referidos y las herramientas para conseguir clientes directos de viajes privados.",
+  );
   const [searchParams, setSearchParams] = useSearchParams();
   // Auto-open the pricing modal when redirected here with ?showPricing=true or ?dfy=true
   const isDfyParam =
@@ -533,7 +538,7 @@ function AllYouNeedSection() {
     {
       icon: CalendarDays,
       title: "Sistema Rápido de Reservas™",
-      description: "Los clientes reservan transporte al aeropuerto directamente contigo.",
+      description: "Los clientes reservan viajes privados directamente contigo.",
     },
     {
       icon: Users,
@@ -727,7 +732,7 @@ function ProvenModelSection() {
                 </div>
               </div>
               <p className="text-[#1a1f71] text-[13px] leading-relaxed font-medium">
-                Lo que empezó como unos cuantos viajes privados al aeropuerto se convirtió en la base de un negocio real de transporte.
+                Lo que empezó como unos cuantos viajes privados se convirtió en la base de un negocio real de transporte.
               </p>
             </div>
 
@@ -806,12 +811,12 @@ function HowItWorksAndFaqSection({
     {
       question: "¿Qué pasa si no funciona para mí?",
       answer:
-        "Quit TheApp está basado en experiencia real operando un negocio de transporte privado al aeropuerto. Pero cada mercado es diferente. Tus resultados dependerán de factores como la demanda, tus tarifas, tus gastos, el servicio que ofrezcas y el esfuerzo que pongas en conseguir clientes. Nosotros te damos el sistema, las herramientas y el soporte para ayudarte a empezar.",
+        "Quit TheApp está basado en experiencia real operando un negocio de transporte privado. Pero cada mercado es diferente. Tus resultados dependerán de factores como la demanda, tus tarifas, tus gastos, el servicio que ofrezcas y el esfuerzo que pongas en conseguir clientes. Nosotros te damos el sistema, las herramientas y el soporte para ayudarte a empezar.",
     },
     {
       question: "¿Funcionará donde yo vivo?",
       answer:
-        "Puede funcionar en mercados donde hay viajeros que necesitan transporte confiable al aeropuerto. Tú decides dónde trabajar, cuánto cobrar, qué horarios ofrecer y qué áreas atender. Los resultados dependerán de tu mercado y de cómo promociones tu negocio.",
+        "Puede funcionar en mercados donde hay personas que necesitan un servicio de transporte privado confiable. Tú decides dónde trabajar, cuánto cobrar, qué horarios ofrecer y qué áreas atender. Los resultados dependerán de tu mercado y de cómo promociones tu negocio.",
     },
   ];
   const trustBadges = [

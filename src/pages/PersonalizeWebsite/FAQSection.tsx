@@ -1,16 +1,16 @@
 import { useLanguage } from "../../i18n/LanguageProvider";
-import { Plane, Clock, DollarSign, RefreshCw } from "lucide-react";
+import { Car, CalendarCheck, DollarSign, RefreshCw } from "lucide-react";
 
 const faqs = [
   {
-    icon: <Plane className="w-10 h-10 text-green-500 stroke-[1.5]" />,
-    question: "Do you track flights?",
-    answer: "Yes. Late arrivals automatically adjust.",
+    icon: <Car className="w-10 h-10 text-green-500 stroke-[1.5]" />,
+    question: "What kinds of rides do you offer?",
+    answer: "Local rides, appointments, events, cruise ports, airport rides and longer trips.",
   },
   {
-    icon: <Clock className="w-10 h-10 text-green-500 stroke-[1.5]" />,
-    question: "Can I reserve early morning rides?",
-    answer: "Absolutely. Airport pickups available for early departures.",
+    icon: <CalendarCheck className="w-10 h-10 text-green-500 stroke-[1.5]" />,
+    question: "Can I reserve rides in advance?",
+    answer: "Yes. Advance reservations are subject to availability.",
   },
   {
     icon: <DollarSign className="w-10 h-10 text-green-500 stroke-[1.5]" />,

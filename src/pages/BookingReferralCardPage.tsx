@@ -143,7 +143,7 @@ export default function BookingReferralCardPage() {
                 <h2 className="text-[2.5rem] font-bold text-black leading-[1.1] tracking-tight">
                   {t("Book Direct")}<br/>{t("Next Time")}</h2>
                 <p className="mt-5 text-slate-800 text-[15px] max-w-[240px] font-medium leading-snug">
-                  {t("Private airport transportation you can actually afford.")}</p>
+                  {t("Private transportation you can actually afford.")}</p>
                 
                 <div className="mt-10 flex items-center gap-4">
                   <div className="w-[52px] h-[52px] rounded-full bg-[#111111] flex items-center justify-center text-white shrink-0 shadow-md">

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { Link, useSearchParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../hooks/storeHooks";
 import { updateUser, logOut } from "../store/features/auth/authSlice";
@@ -42,6 +43,10 @@ import standardHero from "../assets/standardHero.png";
 import { getDfyUpgradeAsset } from "../config/dfyMapping";
 
 export default function HomePage({ audience = 'main' }: { audience?: 'main' | 'spanish' }) {
+  usePageMeta(
+    "QuitTheApp | Start Your Own Private Transportation Business",
+    "Launch your own private transportation business with QuitTheApp: a professional booking website, referral cards and the tools to get direct private ride clients.",
+  );
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useAppDispatch();
   const { accessToken } = useAppSelector((state) => state.auth);
@@ -354,11 +359,11 @@ function HeroBanner() {
                 STOP DRIVING FOR THE APPS.
                 <br />
                 <span className="text-[#39b54a]">
-                  START YOUR OWN PRIVATE AIRPORT BUSINESS.™
+                  START YOUR OWN PRIVATE TRANSPORTATION BUSINESS.™
                 </span>
               </h1>
               <p className="text-[clamp(0.95rem,1.1vw,1.1rem)] text-white font-medium mb-6 max-w-[650px] leading-relaxed tracking-wide text-pretty">
-                QuitTheApp gives drivers the tools to launch their own private airport transportation business, get direct bookings, build repeat clients, and create a business they control.
+                QuitTheApp gives drivers the tools to launch their own private transportation business, get direct bookings, build repeat clients, and create a business they control.
               </p>
               <ul className="space-y-3 max-w-[500px]">
                 {[
@@ -391,8 +396,8 @@ function HeroBanner() {
                   {[
                     "Customers book again",
                     "Families refer friends",
-                    "Hotels & airports recommend you",
-                    "Airport travelers save your card",
+                    "Hotels & local partners recommend you",
+                    "Repeat riders save your card",
                     "Your reputation compounds",
                   ].map((item, i) => (
                     <li
@@ -485,7 +490,7 @@ const features = [
     icon: CalendarDays,
     title: "Quick Launch Booking System™",
     description:
-      "Create a professional booking flow that allows clients to request private airport transportation directly from your business.",
+      "Create a professional booking flow that allows clients to request private rides directly from your business.",
   },
   {
     icon: Users,
@@ -497,13 +502,13 @@ const features = [
     icon: Monitor,
     title: "Personalized Selling Page™",
     description:
-      "Show travelers who you are, explain your services, and give prospective clients a professional place to learn more and request a ride.",
+      "Show riders who you are, explain your services, and give prospective clients a professional place to learn more and request a ride.",
   },
   {
     icon: RefreshCcw,
     title: "Repeat Rider Engine™",
     description:
-      "Follow up, request reviews, encourage referrals, and turn successful airport rides into repeat bookings.",
+      "Follow up, request reviews, encourage referrals, and turn successful rides into repeat bookings.",
   },
 ];
 
@@ -631,7 +636,7 @@ function ComparisonSection() {
           {/* 4. Right Text */}
           <div className="flex flex-col justify-center py-6 pl-2 pr-2 2xl:pr-4 z-10 bg-white">
             <h3 className="text-[1.05rem] 2xl:text-[1.1rem] font-bold text-[#15803d] mb-4 uppercase tracking-wide leading-snug">
-              YOUR PRIVATE AIRPORT BUSINESS
+              YOUR PRIVATE TRANSPORTATION BUSINESS
             </h3>
             <ul className="space-y-2 2xl:space-y-3">
               {goodList.map((item, i) => (
@@ -708,7 +713,7 @@ function ComparisonSection() {
           <div className="relative flex flex-col-reverse sm:flex-row items-stretch">
             <div className="w-full sm:w-[60%] py-8 px-6 relative z-10 flex flex-col justify-center bg-white sm:bg-transparent">
               <h3 className="text-base sm:text-[1.1rem] font-bold text-[#15803d] mb-5 uppercase tracking-wide leading-snug">
-                YOUR PRIVATE AIRPORT BUSINESS™
+                YOUR PRIVATE TRANSPORTATION BUSINESS™
               </h3>
               <ul className="space-y-3">
                 {goodList.map((item, i) => (
@@ -747,13 +752,13 @@ function WhyWinSection() {
     {
       icon: CalendarDays,
       title: "Experience Builds Trust",
-      description: "Professional communication,\ndependable service, and\nlocal knowledge can help\ntravelers feel confident\nbooking directly with you.",
+      description: "Professional communication,\ndependable service, and\nlocal knowledge can help\nclients feel confident\nbooking directly with you.",
     },
     {
       icon: Users,
       title: "Better Client Relationships",
       description:
-        "Private airport clients\noften value reliability,\npersonal service, and\nclear communication.",
+        "Private transportation\nclients often value reliability,\npersonal service, and\nclear communication.",
     },
     {
       icon: Clock,
@@ -906,7 +911,7 @@ function ExperienceSectionWrapper() {
       image: standard1,
       titlePrefix: "IT STARTED WITH ",
       titleHighlight: "JUST 3 BOOKINGS.",
-      description: "What began as a handful of private airport rides became the foundation of a real transportation business."
+      description: "What began as a handful of private rides became the foundation of a real transportation business."
     },
     {
       image: standard2,
@@ -959,7 +964,7 @@ function FaqSection() {
     {
       question: "What if I'm not in a major city?",
       answer:
-        "This works in any city with an airport and travelers. Smaller markets often have less competition.",
+        "This works in any city where people need dependable private rides. Smaller markets often have less competition.",
     },
     {
       question: "How do I get my first clients?",
@@ -969,7 +974,7 @@ function FaqSection() {
     {
       question: "What if it does not work for me?",
       answer:
-        "QuitTheApp was created from real experience building and operating a private airport transportation business since 2016. Results depend on your market, pricing, effort, expenses, and ability to attract clients. Our team provides support to help you understand and use the system.",
+        "QuitTheApp was created from real experience building and operating a private transportation business since 2016. Results depend on your market, pricing, effort, expenses, and ability to attract clients. Our team provides support to help you understand and use the system.",
     },
   ];
 
@@ -1041,7 +1046,7 @@ function FooterCTASection({
   const benefits = [
     "One-time payment",
     "No monthly QuitTheApp platform fees",
-    "Built for airport transportation",
+    "Built for private transportation",
     "Real human support",
   ];
 
@@ -1054,7 +1059,7 @@ function FooterCTASection({
           <div className="lg:w-1/3 flex flex-col pr-0 lg:pr-8 lg:border-r border-slate-800">
             <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-6 uppercase">
               Start My <br />
-              <span className="text-[#39b54a]">Private Airport Business™</span>
+              <span className="text-[#39b54a]">Private Transportation Business™</span>
             </h3>
             <div className="flex items-start gap-4">
               <Users className="w-10 h-10 text-[#39b54a] shrink-0 stroke-[1.5]" />

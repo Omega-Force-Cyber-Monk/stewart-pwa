@@ -1,5 +1,5 @@
 import { useLanguage } from "../../i18n/LanguageProvider";
-import { Plane, Luggage, Repeat, Route, Check } from "lucide-react";
+import { Car, Luggage, CalendarCheck, Route, Check } from "lucide-react";
 import firstCard from "../../assets/1st card.jpg";
 import secondCard from "../../assets/2nd card.jpg";
 import thirdCard from "../../assets/3rd card.jpg";
@@ -10,32 +10,32 @@ export function OurServices() {
   const services = [
     {
       image: firstCard,
-      icon: <Plane className="w-5 h-5 -rotate-45 text-white" />,
-      title: "Airport Pickup",
+      icon: <Car className="w-5 h-5 text-white" />,
+      title: "Local Private Rides",
       points: [
-        "Flight tracking",
-        "Meet and greet",
-        "Reliable arrival service"
+        "Rides around town",
+        "Errands and nights out",
+        "Door-to-door service"
       ]
     },
     {
       image: secondCard,
       icon: <Luggage className="w-5 h-5 text-white" />,
-      title: "Airport Drop Off",
+      title: "Airport Rides",
       points: [
-        "Arrive on time",
-        "No surge pricing",
-        "Door to terminal service"
+        "Pickups and drop-offs",
+        "Flight tracking",
+        "Meet and greet"
       ]
     },
     {
       image: thirdCard,
-      icon: <Repeat className="w-5 h-5 text-white" />,
-      title: "Round Trips",
+      icon: <CalendarCheck className="w-5 h-5 text-white" />,
+      title: "Appointments & Events",
       points: [
-        "Vacation transportation",
-        "Business travelers",
-        "Snowbirds"
+        "Medical appointments",
+        "Events and special occasions",
+        "Cruise port transfers"
       ]
     },
     {
@@ -44,7 +44,7 @@ export function OurServices() {
       title: "Long Distance Rides",
       points: [
         "Regional long-distance trips",
-        "Airport-to-airport transfers",
+        "Round trips",
         "Multi-city connections"
       ]
     }

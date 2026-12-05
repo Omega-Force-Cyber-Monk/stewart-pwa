@@ -1,4 +1,4 @@
-import { ShieldCheck, Users, Plane, DollarSign, Calendar } from "lucide-react";
+import { ShieldCheck, Users, MapPin, DollarSign, Calendar } from "lucide-react";
 import { useLanguage } from '../../i18n/LanguageProvider';
 
 export function TrustBadges() {
@@ -20,9 +20,9 @@ export function TrustBadges() {
       t2: "Checked",
     },
     {
-      icon: <Plane className="w-8 h-8 text-green-500 shrink-0 stroke-[1.5] -rotate-45" />,
-      t1: "Airport",
-      t2: "Specialists",
+      icon: <MapPin className="w-8 h-8 text-green-500 shrink-0 stroke-[1.5]" />,
+      t1: "Local",
+      t2: "Experts",
     },
     {
       icon: <DollarSign className="w-8 h-8 text-green-500 shrink-0 stroke-[1.5]" />,

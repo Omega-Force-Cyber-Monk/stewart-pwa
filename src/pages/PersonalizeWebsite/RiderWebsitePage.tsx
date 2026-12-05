@@ -1,6 +1,7 @@
 import { LanguageProvider, useLanguage } from "../../i18n/LanguageProvider";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { useState, type CSSProperties } from "react";
+import { usePageMeta } from "../../hooks/usePageMeta";
 import { useGetPublicBusinessBySlugQuery } from "../../store/api/Business/business.api";
 import { WebsiteNavbar } from "./WebsiteNavbar";
 
@@ -28,7 +29,7 @@ export default function RiderWebsitePage({ slug }: RiderWebsitePageProps) {
 }
 
 function RiderWebsiteContent({ slug }: RiderWebsitePageProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { data: publicResponse, isLoading, isError } =
     useGetPublicBusinessBySlugQuery(slug ?? skipToken);
   const [rideRequestOpen, setRideRequestOpen] = useState(false);
@@ -53,6 +54,16 @@ function RiderWebsiteContent({ slug }: RiderWebsitePageProps) {
   } as CSSProperties;
 
   const openRideRequest = () => setRideRequestOpen(true);
+
+  // Page title + meta description, only once real business data has loaded.
+  usePageMeta(
+    businessName ? `${businessName} | ${t("Private Transportation")}` : undefined,
+    businessName
+      ? language === "es"
+        ? `${businessName} ofrece transporte privado: viajes locales, citas, eventos, puertos de cruceros, traslados al aeropuerto y viajes más largos. Reservas con anticipación, sujetas a disponibilidad.`
+        : `${businessName} offers private transportation: local rides, appointments, events, cruise ports, airport rides and longer trips. Advance reservations, subject to availability.`
+      : undefined,
+  );
 
   if (isLoading) {
     return (

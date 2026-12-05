@@ -42,7 +42,7 @@ function category(payment: PaymentRecord) {
 function product(payment: PaymentRecord) {
   return category(payment) === "Add-Ons"
     ? "Done For You Upgrade — $99"
-    : `${payment.items[0]?.name || "Private Airport Business"}`;
+    : `${payment.items[0]?.name || "Private Transportation Business"}`;
 }
 
 export default function PaymentBillingPage() {

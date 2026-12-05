@@ -29,7 +29,7 @@ export function TrustFooter({ businessName, businessEmail }: TrustFooterProps) {
 
         <div className="flex flex-col items-center gap-2">
           <Compass className="w-6 h-6 text-green-400" />
-          <span className="text-sm font-bold text-slate-300">{t("Airport Specialists")}</span>
+          <span className="text-sm font-bold text-slate-300">{t("Local Experts")}</span>
         </div>
 
         <div className="flex flex-col items-center gap-2">

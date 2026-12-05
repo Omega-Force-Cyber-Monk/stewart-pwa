@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { Link, useSearchParams } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -36,6 +37,10 @@ import { getDfyUpgradeAsset } from "../config/dfyMapping";
 import { MarketingLanguageSwitch } from "../components/marketing/MarketingLanguageSwitch";
 
 export default function WomenPage() {
+  usePageMeta(
+    "QuitTheApp Women | Women-Focused Private Transportation Business",
+    "Start a women-focused private transportation business with QuitTheApp: a professional booking website, referral cards and the tools to build trusted, direct private ride clients on your schedule.",
+  );
   const [searchParams, setSearchParams] = useSearchParams();
   // Auto-open the pricing modal when redirected here with ?showPricing=true.
   const isDfyParam =
@@ -109,7 +114,7 @@ function HeroBanner({ openPricingModal }: { openPricingModal: () => void }) {
       <div className="absolute inset-0 z-0">
         <img
           src={womenBannerImage}
-          alt="Launch a Women-Focused Private Airport Business"
+          alt="Launch a Women-Focused Private Transportation Business"
           className="hidden lg:block w-full h-full object-cover object-[75%_top] sm:object-[80%_top] lg:object-[85%_center] pointer-events-none opacity-90"
         />
         {/* Mobile Background Image */}
@@ -255,7 +260,7 @@ function BusinessBuiltAroundYourLifeSection() {
             <div className="absolute inset-0 rounded-[1.5rem] overflow-hidden">
               <img
                 src={womenMiddleSection}
-                alt="Woman at airport"
+                alt="Woman booking a private ride on her phone"
                 className="w-full h-full object-cover object-center"
               />
             </div>
@@ -338,7 +343,7 @@ function WhyWinSection() {
     <section className="bg-white py-1">
       <PageContainer size="full">
         <h2 className="text-[clamp(1.25rem,2.5vw,1.75rem)] font-bold text-[#0b0f19] text-center mb-10 lg:mb-14 text-balance">
-          Why Women Travelers Choose Women Drivers
+          Why Women Riders Choose Women Drivers
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 w-full">
@@ -442,7 +447,7 @@ function ProvenModelSection() {
     <section className="bg-white py-1 scroll-mt-20" id="reviews">
       <PageContainer size="full">
         <h2 className="text-[clamp(1.1rem,2vw,1.25rem)] font-bold text-[#f42661] text-center mb-8 uppercase tracking-wide">
-          START WITH A PROVEN AIRPORT TRANSPORTATION MODEL
+          START WITH A PROVEN PRIVATE TRANSPORTATION MODEL
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -455,7 +460,7 @@ function ProvenModelSection() {
               Started with just 3 bookings
             </h3>
             <p className="text-[#0b0f19] font-medium text-[13px] leading-relaxed">
-              What began as a handful of private airport rides became the foundation of a real transportation business.
+              What began as a handful of private rides became the foundation of a real transportation business.
             </p>
           </div>
 
@@ -528,7 +533,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
     },
     {
       question: "Will this work in my city?",
-      answer: "The system works in markets with an airport and travelers seeking reliable transportation.",
+      answer: "The system works in markets where people are looking for reliable private transportation.",
     },
     {
       question: "How is this different from rideshare apps?",

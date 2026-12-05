@@ -123,7 +123,7 @@ export async function completeOnboardingViaUi(page: Page, businessName: string, 
   await page.getByLabel("Business Name", { exact: false }).fill(businessName);
   await page.getByLabel("Phone Number", { exact: false }).fill("+1 555-019-2831");
   await page.getByLabel("Email Address", { exact: false }).fill(email);
-  await page.locator("textarea").fill("Executive airport transportation service for professional women.");
+  await page.locator("textarea").fill("Executive private transportation service for professional women.");
   await page.getByRole("button", { name: /Save & Continue/i }).click();
 
   // Step 3: Service Area

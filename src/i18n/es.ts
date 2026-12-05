@@ -18,45 +18,44 @@ Continue to Launch Dashboard →|Continuar al panel de lanzamiento →
 Return to Homepage|Volver al inicio
 Your ride request has been sent. Your ride is not confirmed until the driver contacts you and confirms availability.|Tu solicitud de viaje ha sido enviada. El viaje no está confirmado hasta que el conductor se comunique contigo y confirme la disponibilidad.
 Register a new profile today, verify your credentials, and get complete access to the launch kit.|Crea tu perfil, verifica tu cuenta y accede a tu paquete de lanzamiento.
-Snowbirds|Visitantes de temporada
+Cruise port transfers|Traslados al puerto de cruceros
 Private|Privado
 Transportation|Transporte
 Professional|Profesionales
 Drivers|Conductores
 Background|Antecedentes
 Checked|Verificados
-Airport|Aeropuerto
-Specialists|Especialistas
+Local|Expertos
+Experts|locales
 Pricing|Precios
 Easy|Sencillas
 Booking|Reservas
 . All Rights Reserved.|. Todos los derechos reservados.
 . All rights reserved.|. Todos los derechos reservados.
 6-digit reset code|Código de recuperación de 6 dígitos
-AIRPORT TRANSPORTATION|TRANSPORTE AL AEROPUERTO
+PRIVATE TRANSPORTATION|TRANSPORTE PRIVADO
 About Us|Sobre nosotros
-Absolutely. Airport pickups available for early departures.|Sí. Ofrecemos recogidas para vuelos de madrugada.
+Yes. Advance reservations are subject to availability.|Sí. Las reservas anticipadas están sujetas a disponibilidad.
 Account|Cuenta
 Account is not verified.|La cuenta no está verificada.
 Acuity booking URL is required when connected.|Se requiere el enlace de reservas de Acuity cuando está conectado.
 Add to your $295 Launch Kit|Añádelo a tu paquete de lanzamiento de $295
-Airport Drop Off|Traslado al aeropuerto
-Airport Pickup|Recogida en el aeropuerto
-Airport Specialists|Especialistas en aeropuertos
-Airport Transportation?|¿Transporte al aeropuerto?
+Local Private Rides|Viajes privados locales
+Airport Rides|Viajes al aeropuerto
+Local Experts|Expertos locales
+Private Transportation?|transporte privado sin estrés?
 Airport list coming soon.|La lista de aeropuertos estará disponible pronto.
-Airport specialists|Especialistas en aeropuertos
-Airport-to-airport transfers|Traslados entre aeropuertos
-Airports|Aeropuertos
+Private, personal service|Servicio privado y personalizado
+Round trips|Viajes de ida y vuelta
 Airports Served|Aeropuertos que atiendes
-Airports We Serve|Aeropuertos que atendemos
+Airports We Also Serve|También atendemos estos aeropuertos
 Airports served|Aeropuertos que atiendes
 Amount|Importe
 An independent transportation business designed to help you earn more through direct customer bookings.|Un negocio de transporte independiente para ayudarte a ganar más con reservas directas.
 Approved ready-to-post caption copy has not been imported for this audience yet.|Aún no se han importado los textos aprobados para publicaciones de este público.
 Approved response-template copy has not been imported for this audience yet.|Aún no se han importado las plantillas de respuesta aprobadas para este público.
 Are You Sure You Want to|¿Seguro que quieres
-Arrive on time|Llega a tiempo
+Rides around town|Viajes por la ciudad
 Audience-specific graphics for your package. Preview or download to post.|Gráficos para tu público. Puedes verlos o descargarlos para publicar.
 BOOK NOW|RESERVAR AHORA
 BOOK YOUR RIDE NOW|SOLICITA TU VIAJE AHORA
@@ -89,13 +88,13 @@ Business is not ready for launch.|El negocio aún no está listo para publicarse
 Business logo must be 5 MB or smaller.|El logotipo del negocio debe pesar 5 MB o menos.
 Business name|Nombre del negocio
 Business phone|Teléfono del negocio
-Business travelers|Viajeros de negocios
+Events and special occasions|Eventos y ocasiones especiales
 Buyer Information|Información del comprador
 Buyer info|Datos del comprador
 CONTINUE TO BOOK|CONTINUAR CON LA SOLICITUD
 Call Now|Llamar ahora
 Can I book round trip?|¿Puedo solicitar un viaje de ida y vuelta?
-Can I reserve early morning rides?|¿Puedo solicitar viajes de madrugada?
+Can I reserve rides in advance?|¿Puedo reservar viajes con anticipación?
 Cancel|Cancelar
 Choose Logo|Elegir logotipo
 City and at least one airport are required.|Ingresa tu ciudad y selecciona al menos un aeropuerto.
@@ -142,13 +141,13 @@ Destination|Destino
 Details|Detalles
 Development OTP:|Código de prueba:
 Do prices surge?|¿Suben las tarifas según la demanda?
-Do you track flights?|¿Hacen seguimiento de los vuelos?
+What kinds of rides do you offer?|¿Qué tipos de viajes ofrecen?
 Done|Listo
 Done For You|Lo hacemos por ti
 Done For You Marketing Kit|Kit de marketing hecho por nosotros
 Done For You Marketing Package|Paquete de marketing hecho por nosotros
 Done For You Upgrade — $99|Mejora Lo hacemos por ti — $99
-Door to terminal service|Servicio de puerta a terminal
+Door-to-door service|Servicio de puerta a puerta
 Download|Descargar
 Download Invoice|Descargar recibo
 Download Print-Ready Card|Descargar tarjeta para imprimir
@@ -175,7 +174,7 @@ Enter a valid city (maximum 160 characters) and supported airport codes.|Ingresa
 Enter a valid phone number.|Ingresa un número de teléfono válido.
 Enter your actual service city. Select airports separately.|Escribe tu ciudad real. Los aeropuertos se seleccionan por separado.
 Everything you need to launch and grow your direct booking business.|Todo lo que necesitas para lanzar y hacer crecer tu negocio de reservas directas.
-Experienced airport transportation specialists.|Especialistas con experiencia en transporte al aeropuerto.
+Experienced private transportation professionals.|Profesionales con experiencia en transporte privado.
 Failed to complete the action. Please check inputs.|No se pudo completar la acción. Revisa los datos.
 Failed to generate card image. Please try again.|No se pudo crear la tarjeta. Inténtalo de nuevo.
 Failed to generate image|No se pudo crear la imagen
@@ -235,11 +234,11 @@ Long Distance Rides|Viajes de larga distancia
 Manage your account preferences, security settings, notifications, and business configuration in one place.|Administra las preferencias de tu cuenta, la seguridad, las notificaciones y tu negocio en un solo lugar.
 Marketing Graphics|Gráficos de marketing
 Marketing resources and launch materials are available to help you grow.|Tienes recursos de marketing y materiales de lanzamiento para hacer crecer tu negocio.
-Meet and greet|Recibimiento en el aeropuerto
+Meet and greet|Recibimiento personalizado
 Member since|Miembro desde
 Missing Information|Falta información
 Missing:|Falta:
-Most travelers worry:|A muchos viajeros les preocupa:
+Most riders worry:|A muchos pasajeros les preocupa:
 Multi-city connections|Conexiones entre ciudades
 My Business|Mi negocio
 My Profile|Mi perfil
@@ -255,7 +254,7 @@ No assets available yet.|Aún no hay materiales disponibles.
 No messages yet.|Aún no hay mensajes.
 No paid payments yet.|Aún no hay pagos completados.
 No support conversations yet|Aún no tienes conversaciones de soporte
-No surge pricing|Sin aumentos por demanda
+Errands and nights out|Diligencias y salidas nocturnas
 No. Flat rate pricing. No surprises.|No. Tarifas fijas, sin sorpresas.
 Not Available|No disponible
 Not Generated|Sin generar
@@ -318,9 +317,9 @@ Preview Landing page|Vista previa de tu página
 Print ready card|Tarjeta para imprimir
 Privacy|Privacidad
 Privacy Policy|Política de privacidad
-Private Airport Business|Negocio de transporte al aeropuerto
+Private Transportation Business|Negocio de transporte privado
 Private Transportation|Transporte privado
-Private airport transportation you can actually afford.|Transporte privado al aeropuerto a tu alcance.
+Private transportation you can actually afford.|Transporte privado a tu alcance.
 Private rides only. No shared passengers.|Viajes privados, sin compartir con otros pasajeros.
 Proceed to Login|Ir a iniciar sesión
 Professional Drivers|Conductores profesionales
@@ -340,7 +339,7 @@ Questions about your Done For You package can go through Support from your dashb
 Quick Actions|Acciones rápidas
 Rated Service|Servicio valorado
 Read latest resources & guide|Consulta los recursos y guías
-Ready For Stress Free|Prepárate para viajar sin estrés
+Ready For Stress Free|¿Listo para un
 Ready-to-Post Captions|Textos listos para publicar
 Ready-to-send reply scripts for rider messages. Copy and paste as written.|Respuestas listas para tus pasajeros. Cópialas y pégalas tal como están.
 Recover Your Password|Recupera tu contraseña
@@ -356,7 +355,7 @@ Regional long-distance trips|Viajes regionales de larga distancia
 Relationship & referral strategy|Estrategia de relaciones y recomendaciones
 Reliability First|La confianza es lo primero
 Reliable and professional transportation.|Transporte confiable y profesional.
-Reliable arrival service|Servicio de llegada confiable
+Pickups and drop-offs|Recogidas y traslados
 Remove|Eliminar
 Request ID:|Número de solicitud:
 Request a ride|Solicitar un viaje
@@ -371,7 +370,7 @@ Retry|Reintentar
 Review Service|Consultar servicios
 Review your business details and generated assets before launching.|Revisa los datos de tu negocio y los materiales generados antes de publicar.
 Reviews|Reseñas
-Round Trips|Viajes de ida y vuelta
+Appointments & Events|Citas y eventos
 Save & Continue|Guardar y continuar
 Save Changes|Guardar cambios
 Saved logo|Logotipo guardado
@@ -424,7 +423,7 @@ This business page is unavailable or the business is not yet live.|Esta página 
 Three launch videos|Tres videos de lanzamiento
 Ticket not found.|No se encontró la solicitud.
 Time|Hora
-Traveling Soon?|¿Vas a viajar pronto?
+Need a Ride?|¿Necesitas un viaje?
 Type help subject|Escribe el asunto
 Type message|Escribe tu mensaje
 Type your reply...|Escribe tu respuesta...
@@ -440,7 +439,7 @@ Upload Error|Error al subir
 Upload PNG, JPG, WEBP format (Max 5MB)|Sube PNG, JPG o WEBP (máximo 5 MB)
 Usage Instructions|Instrucciones de uso
 Use a PNG, JPG, or WEBP business logo.|Usa un logotipo en formato PNG, JPG o WEBP.
-Vacation transportation|Transporte para vacaciones
+Medical appointments|Citas médicas
 Verification Code|Código de verificación
 Verify your email|Verifica tu correo
 Videos|Videos
@@ -465,14 +464,14 @@ Welcome Back|Te damos la bienvenida
 Welcome back,|Hola de nuevo,
 What you receive|Qué recibes
 Why Choose Us|Por qué elegirnos
-Will I make my flight?|¿Llegaré a tiempo para mi vuelo?
+Will I get there on time?|¿Llegaré a tiempo?
 Will price change?|¿Cambiará el precio?
 Will the driver show up?|¿Llegará el conductor?
 Will vehicle be clean?|¿Estará limpio el vehículo?
 Works directory|Funciona directamente
 YES, DO IT FOR ME +$99|SÍ, HÁGANLO POR MÍ +$99
 Yes|Sí
-Yes. Late arrivals automatically adjust.|Sí. Nos ajustamos a los retrasos de tu vuelo.
+Local rides, appointments, events, cruise ports, airport rides and longer trips.|Viajes locales, citas, eventos, puertos de cruceros, viajes al aeropuerto y viajes más largos.
 Yes. Round trips available.|Sí. Ofrecemos viajes de ida y vuelta.
 You can easily download and share your print ready card|Puedes descargar y compartir fácilmente tu tarjeta para imprimir
 You're making great progress!|¡Vas por muy buen camino!
@@ -515,6 +514,7 @@ Status|Estado
 Not started|Sin empezar
 In progress|En curso
 This is a ride request, not a confirmed booking. Your driver will contact you to confirm availability, pricing, and final trip details.|Esta es una solicitud de viaje, no una reserva confirmada. Tu conductor se pondrá en contacto contigo para confirmar la disponibilidad, el precio y los detalles finales del viaje.
+Advance reservations • Subject to availability|Reservas anticipadas • Sujeto a disponibilidad
 `;
 
 export const spanishCopy: Record<string, string> = Object.fromEntries(

@@ -12,6 +12,6 @@ test.describe("Browser Smoke Test", () => {
   test("loads the public Women funnel page", async ({ page }) => {
     await page.goto("/women");
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-    await expect(page.locator("body")).toContainText(/Airport/i);
+    await expect(page.locator("body")).toContainText(/Private Transportation/i);
   });
 });

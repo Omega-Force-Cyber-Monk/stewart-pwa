@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { Link, useSearchParams } from "react-router-dom";
 import { Menu, X, Headset } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -40,6 +41,10 @@ import { getDfyUpgradeAsset } from "../config/dfyMapping";
 import { MarketingLanguageSwitch } from "../components/marketing/MarketingLanguageSwitch";
 
 export default function CouplePage() {
+  usePageMeta(
+    "QuitTheApp Couples | Start a Private Transportation Business Together",
+    "Start a private transportation business together with QuitTheApp: a professional booking website, referral cards and the tools for couples to win direct private ride clients as a team.",
+  );
   const [searchParams, setSearchParams] = useSearchParams();
   const isDfyParam =
     searchParams.get("dfy") === "true" ||
@@ -209,7 +214,7 @@ function HeroBanner({ openPricingModal }: { openPricingModal: () => void }) {
                     {[
                       "Clients book again",
                       "Friends and family refer clients to you",
-                      "Travelers save your contact information",
+                      "Riders save your contact information",
                       "Your reputation grows with every great ride",
                     ].map((item, i) => (
                       <li
@@ -307,7 +312,7 @@ const features = [
     icon: CalendarDays,
     title: "Quick Launch Booking System™",
     description:
-      "Create a professional booking flow that lets travelers request rides directly from you.",
+      "Create a professional booking flow that lets clients request rides directly from you.",
   },
   {
     icon: Users,
@@ -319,7 +324,7 @@ const features = [
     icon: Monitor,
     title: "Personalized Selling Page™",
     description:
-      "Show travelers who you are, what you do and why they can trust you — all in one place.",
+      "Show riders who you are, what you do and why they can trust you — all in one place.",
   },
   {
     icon: RefreshCcw,
@@ -585,7 +590,7 @@ function ProvenModelSection() {
     <section className="bg-white py-1" id="proven-model">
       <PageContainer size="full">
         <h2 className="text-[clamp(1.1rem,1.5vw,1.35rem)] font-extrabold text-[#060D64] mb-2 uppercase tracking-wide">
-          START WITH A PROVEN<br />AIRPORT TRANSPORTATION MODEL
+          START WITH A PROVEN<br />PRIVATE TRANSPORTATION MODEL
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
@@ -597,7 +602,7 @@ function ProvenModelSection() {
               </div>
               <div>
                 <h4 className="font-extrabold text-[#060D64] text-lg uppercase leading-tight mb-1">3 BOOKINGS</h4>
-                <p className="text-[#060D64] font-medium text-[13px] leading-snug pr-4">What started as just 3 airport rides turned into real clients and a real business.</p>
+                <p className="text-[#060D64] font-medium text-[13px] leading-snug pr-4">What started as just 3 private rides turned into real clients and a real business.</p>
               </div>
             </div>
             <img src={card1} className="w-full h-40 object-cover rounded-xl mt-auto shadow-sm" alt="3 Bookings" />
@@ -625,7 +630,7 @@ function ProvenModelSection() {
               </div>
               <div>
                 <h4 className="font-extrabold text-[#060D64] text-lg uppercase leading-tight mb-1">BUILT FROM EXPERIENCE</h4>
-                <p className="text-[#060D64] font-medium text-[13px] leading-snug pr-4">QuitTheApp was built from what actually works in real markets serving real travelers.</p>
+                <p className="text-[#060D64] font-medium text-[13px] leading-snug pr-4">QuitTheApp was built from what actually works in real markets serving real clients.</p>
               </div>
             </div>
             <img src={card4} className="w-full h-40 object-cover rounded-xl mt-auto shadow-sm object-top" alt="Built from experience" />
@@ -651,7 +656,7 @@ function LaunchKitAndFaqSection({
 
   const faqs = [
     { question: "Do we both need to drive?", answer: "No. Many couples divide the work—one handles driving while the other manages bookings, communication, and marketing." },
-    { question: "Will this work in our city?", answer: "Yes. As long as you have a local airport and people who travel, this model can work. The demand for reliable airport transportation is universal." },
+    { question: "Will this work in our city?", answer: "Yes. As long as there are people in your area who need dependable rides, this model can work. The demand for reliable private transportation is universal." },
     { question: "How is this different from rideshare apps?", answer: "You own the business. You set your own prices, keep 100% of the profits, and build a network of repeat, loyal clients instead of relying on an algorithm." },
     { question: "How do we get our first clients?", answer: "The launch kit includes a Relationship & Referral Strategy to help you leverage your existing network and community to get your very first bookings." },
     { question: "Is the $295 really a one-time payment?", answer: "Yes! There are no monthly platform fees or ongoing subscriptions. You pay once for lifetime access to the system." },
@@ -947,7 +952,7 @@ function Navbar({ openPricingModal }: { openPricingModal: () => void }) {
                     btnClass,
                   )}
                 >
-                  Start Our Private Airport Business™ — $295
+                  Start Our Private Transportation Business™ — $295
                 </button>
               </>
             )}
@@ -1051,7 +1056,7 @@ function Navbar({ openPricingModal }: { openPricingModal: () => void }) {
                     btnClass,
                   )}
                 >
-                  Start Our Private Airport Business™ — $295
+                  Start Our Private Transportation Business™ — $295
                 </button>
               </>
             )}

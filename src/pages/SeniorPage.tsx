@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { Link, useSearchParams } from "react-router-dom";
 import { Check, TrendingUp, Menu, X } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -38,6 +39,10 @@ import { getDfyUpgradeAsset } from "../config/dfyMapping";
 import { MarketingLanguageSwitch } from "../components/marketing/MarketingLanguageSwitch";
 
 export default function SeniorPage() {
+  usePageMeta(
+    "QuitTheApp 50+ | Private Transportation Business for 50+ Drivers",
+    "Turn your experience into a private transportation business with QuitTheApp 50+: a professional booking website, referral cards and the tools to get direct private ride clients.",
+  );
   const [searchParams, setSearchParams] = useSearchParams();
   const isDfyParam =
     searchParams.get("dfy") === "true" ||
@@ -353,7 +358,7 @@ function HeroBanner() {
               <ul className="space-y-3 max-w-[500px] mx-auto lg:mx-0">
                 {[
                   "Choose your own schedule",
-                  "Serve airport travelers and local clients",
+                  "Serve local clients for rides, appointments, events and travel",
                   "Keep the fares paid directly to your business",
                   "Build repeat riders and referrals",
                   "Create a business asset you control",
@@ -381,7 +386,7 @@ function HeroBanner() {
                   {[
                     "Clients book again",
                     "Friends and family refer clients to you",
-                    "Travelers save your contact information",
+                    "Riders save your contact information",
                     "Your reputation grows with every great ride",
                   ].map((item, i) => (
                     <li
@@ -486,7 +491,7 @@ const features = [
     icon: Monitor,
     title: "Personalized Selling Page™",
     description:
-      "Show travelers who you are, explain your services, and give prospective clients a professional place to learn more and request a ride.",
+      "Show riders who you are, explain your services, and give prospective clients a professional place to learn more and request a ride.",
   },
   {
     icon: RefreshCcw,
@@ -721,7 +726,7 @@ function ProvenModelAndFaqSection() {
     {
       image: chrisImage,
       subtitle: "STARTED WITH JUST 3 BOOKINGS.",
-      text: "What began as a handful of airport rides became the foundation of a real business.",
+      text: "What began as a handful of private rides became the foundation of a real business.",
     },
     {
       image: dougImage,
@@ -754,7 +759,7 @@ function ProvenModelAndFaqSection() {
     },
     {
       question: "What if I'm not in a major city?",
-      answer: "This works in any city with an airport and travelers. Smaller markets often have less competition."
+      answer: "This works in any city where people need dependable private rides. Smaller markets often have less competition."
     },
     {
       question: "How do I get my first clients?",

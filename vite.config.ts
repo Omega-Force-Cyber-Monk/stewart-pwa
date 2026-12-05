@@ -21,7 +21,7 @@ export default defineConfig({
       manifest: {
         name: "QuitTheApp",
         short_name: "QuitTheApp",
-        description: "Transportation Business Launch Platform",
+        description: "Private Transportation Business Launch Platform",
         theme_color: "#0891b2",
         background_color: "#ffffff",
         display: "standalone",

@@ -96,10 +96,10 @@ export function WebsiteFooter({ businessName, businessPhone, businessEmail, logo
             </ul>
           </div>
 
-          {/* Column 3: Airports (span 2) */}
+          {/* Column 3: Airport rides (span 2) */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              {t("Airports")}</span>
+              {t("Airport Rides")}</span>
             <ul className="flex flex-col gap-2.5 text-sm">
               {airports.length === 0 ? (
                 <li className="text-slate-600">—</li>

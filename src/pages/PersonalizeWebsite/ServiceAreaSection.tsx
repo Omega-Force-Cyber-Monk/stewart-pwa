@@ -1,5 +1,5 @@
 import { useLanguage } from "../../i18n/LanguageProvider";
-import { MapPin, XCircle, CheckCircle2, Plane } from "lucide-react";
+import { MapPin, XCircle, CheckCircle2, Car } from "lucide-react";
 
 interface ServiceAreaSectionProps {
   servingAreas?: string[];
@@ -9,14 +9,14 @@ const worries = [
   "Will the driver show up?",
   "Will price change?",
   "Will vehicle be clean?",
-  "Will I make my flight?",
+  "Will I get there on time?",
 ];
 
 const fixes = [
   "Confirmed bookings",
   "Flat pricing",
   "Professional service",
-  "Airport specialists",
+  "Private, personal service",
 ];
 
 export function ServiceAreaSection({ servingAreas }: ServiceAreaSectionProps) {
@@ -75,17 +75,17 @@ export function ServiceAreaSection({ servingAreas }: ServiceAreaSectionProps) {
             </div>
           </div>
 
-          {/* ── Right: Traveling Soon? ── */}
+          {/* ── Right: Need a Ride? ── */}
           <div className="flex-1 pl-0 lg:pl-10 pt-10 lg:pt-0">
 
-            {/* Section title row with plane icon */}
+            {/* Section title row with car icon */}
             <div className="flex items-start justify-between mb-6 gap-4">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight mb-1">
-                  {t("Traveling Soon?")}</h2>
-                <p className="text-base text-slate-500">{t("Most travelers worry:")}</p>
+                  {t("Need a Ride?")}</h2>
+                <p className="text-base text-slate-500">{t("Most riders worry:")}</p>
               </div>
-              <Plane className="w-14 h-14 text-slate-200 shrink-0 -rotate-12 mt-1" />
+              <Car className="w-14 h-14 text-slate-200 shrink-0 mt-1" />
             </div>
 
             {/* Two-column: worries vs fixes */}
@@ -96,7 +96,7 @@ export function ServiceAreaSection({ servingAreas }: ServiceAreaSectionProps) {
                 {worries.map((worry, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <XCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                    <span className="text-base text-slate-700">{worry}</span>
+                    <span className="text-base text-slate-700">{t(worry)}</span>
                   </li>
                 ))}
               </ul>
@@ -109,7 +109,7 @@ export function ServiceAreaSection({ servingAreas }: ServiceAreaSectionProps) {
                   {fixes.map((fix, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span className="text-base text-slate-700">{fix}</span>
+                      <span className="text-base text-slate-700">{t(fix)}</span>
                     </li>
                   ))}
                 </ul>
