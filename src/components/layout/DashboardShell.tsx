@@ -59,6 +59,7 @@ const adminSections: Array<{ title: string; items: NavigationItem[] }> = [
     title: "",
     items: [
       { name: "Dashboard", path: "/admin", icon: LayoutDashboard },
+      { name: "Blog", path: "/admin/blog", icon: BookOpen },
       { name: "Lead Submissions", path: "/admin/leads", icon: ClipboardList },
       { name: "Driver Management", path: "/admin/drivers", icon: Users },
       { name: "Done For You", path: "/admin/done-for-you", icon: ClipboardCheck },

@@ -193,6 +193,7 @@ function SeniorNavbar({ openPricingModal }: { openPricingModal: () => void }) {
               >
                 FAQ
               </a>
+              <Link to="/blog" className="text-white font-medium hover:text-[#39b54a] focus-visible:outline focus-visible:outline-2 text-sm">Blog</Link>
               {accessToken ? (
                 <ProfileDropdown openPricingModal={openPricingModal} />
               ) : (
@@ -260,6 +261,7 @@ function SeniorNavbar({ openPricingModal }: { openPricingModal: () => void }) {
           >
             FAQ
           </a>
+          <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="text-white hover:text-[#39b54a] text-lg font-semibold py-4 border-b border-white/10 focus-visible:outline">Blog</Link>
           {accessToken ? (
             <>
               {user?.role === "admin" ? (

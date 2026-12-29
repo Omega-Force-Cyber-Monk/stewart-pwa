@@ -1,0 +1,40 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { personas, useBlogArticleQuery, useBlogListQuery, type Article } from '../store/api/Blog/blog.api';
+
+const linkStyle = 'text-green-800 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-800';
+function Layout({ children }: { children: React.ReactNode }) {
+  return <div className="min-h-screen bg-slate-50 text-slate-900"><header className="bg-slate-900 text-white"><nav aria-label="Main navigation" className="mx-auto flex max-w-6xl gap-6 px-5 py-5"><Link className="focus-visible:outline" to="/">QuitTheApp</Link><Link className="underline focus-visible:outline" to="/blog">Blog</Link></nav></header><main className="mx-auto max-w-6xl px-5 py-10">{children}</main><footer className="mx-auto max-w-6xl px-5 py-8"><Link className={linkStyle} to="/">Home</Link> · <Link className={linkStyle} to="/blog">Blog</Link></footer></div>;
+}
+function Cards({ articles }: { articles: Article[] }) {
+  return <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{articles.map(a => <article key={a.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">{a.coverImageUrl && <img className="h-48 w-full object-cover" src={a.coverImageUrl} alt="" />}<div className="p-5"><p className="text-sm font-medium capitalize text-green-800">{a.persona}{a.publishedAt && <> · <time dateTime={a.publishedAt}>{new Date(a.publishedAt).toLocaleDateString()}</time></>}</p><h2 className="mt-2 text-xl font-bold"><Link className={linkStyle} to={`/blog/${encodeURIComponent(a.slug)}`}>{a.title}</Link></h2><p className="mt-3 text-slate-700">{a.excerpt}</p></div></article>)}</div>;
+}
+export function BlogIndexPage() {
+  const [persona, setPersona] = useState(''); const [page, setPage] = useState(1);
+  const { data, isFetching, isError, refetch } = useBlogListQuery({ persona: persona || undefined, page, limit: 9 });
+  return <Layout><h1 className="text-4xl font-bold">Blog</h1><p className="mt-3 text-slate-700">Ideas and advice for your business.</p><label className="mt-8 block font-semibold" htmlFor="persona">Filter by audience</label><select id="persona" className="my-3 rounded border border-slate-400 bg-white p-2 focus-visible:outline-green-800" value={persona} onChange={e => { setPersona(e.target.value); setPage(1); }}><option value="">All</option>{personas.map(p => <option key={p} value={p}>{p[0].toUpperCase() + p.slice(1)}</option>)}</select>{isFetching ? <p role="status">Loading articles…</p> : isError ? <p role="alert">Could not load articles. <button className={linkStyle} onClick={refetch}>Try again</button></p> : !data?.items.length ? <p>No articles found.</p> : <><Cards articles={data.items}/><nav aria-label="Article pages" className="mt-8 flex items-center gap-4"><button className={linkStyle} disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page}</span><button className={linkStyle} disabled={page * data.limit >= data.total} onClick={() => setPage(page + 1)}>Next</button></nav></>}</Layout>;
+}
+function useArticleMetadata(article: Article | undefined) {
+  useEffect(() => {
+    if (!article) return;
+    const title = article.seoTitle || article.title; const description = article.metaDescription || article.excerpt;
+    const url = article.canonicalUrl || `${window.location.origin}/blog/${encodeURIComponent(article.slug)}`;
+    const image = article.ogImage || article.coverImageUrl; const previousTitle = document.title;
+    document.title = title;
+    const existingDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const oldDescription = existingDescription?.content;
+    if (existingDescription) existingDescription.content = description;
+    const nodes: HTMLElement[] = [];
+    const meta = (key: string, value: string, property = false) => { const el = document.createElement('meta'); el.setAttribute(property ? 'property' : 'name', key); el.content = value; document.head.appendChild(el); nodes.push(el); };
+    if (!existingDescription) meta('description', description); meta('og:title', title, true); meta('og:description', description, true); meta('og:type', 'article', true); meta('og:url', url, true); meta('twitter:card', image ? 'summary_large_image' : 'summary'); meta('twitter:title', title); meta('twitter:description', description);
+    if (image) { meta('og:image', image, true); meta('twitter:image', image); }
+    const canonical = document.createElement('link'); canonical.rel = 'canonical'; canonical.href = url; document.head.appendChild(canonical); nodes.push(canonical);
+    const schema = document.createElement('script'); schema.type = 'application/ld+json'; schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: article.title, description, mainEntityOfPage: url, ...(image && { image }), ...(article.author && { author: { '@type': 'Person', name: article.author } }), ...(article.publishedAt && { datePublished: article.publishedAt }), dateModified: article.updatedAt }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: window.location.origin + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: window.location.origin + '/blog' }, { '@type': 'ListItem', position: 3, name: article.title, item: url }] }] }).replace(/</g, '\\u003c'); document.head.appendChild(schema); nodes.push(schema);
+    return () => { document.title = previousTitle; if (existingDescription && oldDescription !== undefined) existingDescription.content = oldDescription; nodes.forEach(node => node.remove()); };
+  }, [article]);
+}
+export function BlogArticlePage() {
+  const { slug = '' } = useParams(); const { currentData: article, isLoading, isError, refetch } = useBlogArticleQuery(slug); useArticleMetadata(article);
+  const related = useBlogListQuery({ persona: article?.persona, limit: 4 }, { skip: !article });
+  return <Layout>{isLoading ? <p role="status">Loading article…</p> : isError || !article ? <p role="alert">Article unavailable. <button className={linkStyle} onClick={refetch}>Try again</button></p> : <><nav aria-label="Breadcrumb" className="mb-6"><Link className={linkStyle} to="/">Home</Link> / <Link className={linkStyle} to="/blog">Blog</Link> / <span aria-current="page">{article.title}</span></nav><article><p className="capitalize text-green-800">{article.persona}</p><h1 className="mt-2 text-4xl font-bold">{article.title}</h1><p className="mt-4 text-slate-700">{article.author && <>By {article.author} · </>}{article.publishedAt && <time dateTime={article.publishedAt}>{new Date(article.publishedAt).toLocaleDateString()}</time>}</p>{article.coverImageUrl && <img className="my-8 max-h-[32rem] w-full rounded-xl object-cover" src={article.coverImageUrl} alt="" />}<div className="prose prose-slate mt-8 max-w-none" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} /></article><section className="mt-10" aria-label="Share article"><h2 className="text-xl font-bold">Share</h2><div className="mt-3 flex gap-5"><a className={linkStyle} href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}>Facebook</a><a className={linkStyle} href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(article.title)}`}>X</a><a className={linkStyle} href={`mailto:?subject=${encodeURIComponent(article.title)}&body=${encodeURIComponent(window.location.href)}`}>Email</a></div></section><section className="mt-12"><h2 className="mb-5 text-2xl font-bold">Related articles</h2>{related.isFetching ? <p>Loading related articles…</p> : related.isError ? <p>Related articles are unavailable.</p> : related.data?.items.some(a => a.id !== article.id) ? <Cards articles={related.data.items.filter(a => a.id !== article.id).slice(0, 3)} /> : <p>No related articles yet.</p>}</section></>}</Layout>;
+}

@@ -86,6 +86,7 @@ export const baseApi = createApi({
   // Keep recently viewed admin/customer pages warm while navigating the dashboard.
   keepUnusedDataFor: 120,
   tagTypes: [
+    "Blog",
     "Dashboard",
     "Drivers",
     "Driver",

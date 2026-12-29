@@ -1,3 +1,5 @@
+import { BlogIndexPage, BlogArticlePage } from "../pages/BlogPage";
+import AdminBlogPage from "../pages/AdminBlogPage";
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import HomePage from "../pages/HomePage";
@@ -65,6 +67,8 @@ export function AppRouter() {
 
   return (
     <Routes>
+      <Route path="/blog" element={<BlogIndexPage />} />
+      <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/women" element={<WomenPage />} />
       <Route path="/couple" element={<CouplePage />} />
       <Route path="/senior" element={<SeniorPage />} />
@@ -94,6 +98,7 @@ export function AppRouter() {
 
       {/* Admin routes */}
       <Route path="/admin" element={<AdminRoute><AdminDashboardLayout><AdminDashboardPage /></AdminDashboardLayout></AdminRoute>} />
+      <Route path="/admin/blog" element={<AdminRoute><AdminDashboardLayout title="Blog"><AdminBlogPage /></AdminDashboardLayout></AdminRoute>} />
       <Route path="/admin/leads" element={<AdminRoute><AdminDashboardLayout title="Lead Submissions"><AdminLeadsPage /></AdminDashboardLayout></AdminRoute>} />
       <Route path="/admin/drivers" element={<AdminRoute><AdminDashboardLayout title="Driver Management"><AdminDriversPage /></AdminDashboardLayout></AdminRoute>} />
       <Route path="/admin/drivers/:id" element={<AdminRoute><AdminDashboardLayout title="Driver Management"><AdminDriverDetailsPage /></AdminDashboardLayout></AdminRoute>} />
