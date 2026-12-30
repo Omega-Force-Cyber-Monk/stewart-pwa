@@ -67,7 +67,7 @@ async function fixtures(page: Page, category: string, onboarding = false, addon 
     if (path === '/public/business/qa-coastal') response = { success: true, data: { business: { ...business, category, themeKey: category }, serviceArea: setup.data.serviceArea, booking: {}, referralCard: {} } };
     if (path === '/public/business/qa-coastal/ride-requests') response = { success: true, disclaimer, correlationId: 'qa-request-1' };
     if (path === '/business/resources') response = { success: true, resources: url.searchParams.get('language') === 'es' ? [{ id: 'resource-es-local-partners', name: 'Kit de hoteles y negocios locales', description: 'Conecta con hoteles y negocios de tu zona.', type: 'pdf', hasFile: true }] : [{ id: 'english', name: 'English resource guide', description: 'Original English resource.', type: 'pdf', hasFile: true }] };
-    if (path === '/payments/history') response = { success: true, payments: [{ id: 'f240-test', orderNumber: 'QTA-F240', status: 'paid', createdAt: '2026-11-06T08:00:00Z', paidAt: '2026-11-06T08:00:00Z', totalAmount: 39400, items: [{ type: 'base_variant', name: 'QuitTheApp System — $295' }] }] };
+    if (path === '/payments/history') response = { success: true, payments: [{ id: 'f240-test', orderNumber: 'QTA-F240', status: 'paid', createdAt: '2026-11-06T08:00:00Z', paidAt: '2026-11-06T08:00:00Z', totalAmount: 9900, items: [{ type: 'base_variant', name: 'QuitTheApp System — $99' }] }] };
     if (path.includes('support') && path.endsWith('tickets')) response = { success: true, tickets: [] };
     await route.fulfill({ json: response });
   });
@@ -285,7 +285,7 @@ for (const journey of [
 
     await page.goto(`${journey.route}?showPricing=true`);
     await page.locator('#guest-checkout-email').fill(email);
-    await page.getByRole('button').filter({ hasText: '$295' }).first().click();
+    await page.getByRole('button').filter({ hasText: '— $99' }).first().click();
     await expect.poll(() => checkout?.funnelCategory).toBe(journey.category);
     expect(checkout?.locale).toBe(journey.spanish ? 'es' : 'en');
 
@@ -400,7 +400,7 @@ test('Spanish selling page has an in-site language selector', async ({ page }) =
   await page.goto('/spanish?showPricing=true');
   await expect(page.getByRole('heading', { name: 'Choose Your Launch Package', exact: true })).toBeVisible();
   await page.getByRole('textbox', { name: 'Email address', exact: true }).fill('qa@example.test');
-  await page.getByRole('button', { name: 'Get Started — $295', exact: true }).click();
+  await page.getByRole('button', { name: 'Get Started — $99', exact: true }).click();
   await expect.poll(() => checkout?.funnelCategory).toBe('SPANISH');
   expect(checkout?.locale).toBe('en');
 });

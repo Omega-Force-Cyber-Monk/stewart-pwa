@@ -37,12 +37,12 @@ Example payload for the base package:
 {
   event: 'purchase',
   transaction_id: '<stripe checkout session id>',
-  value: 295,
+  value: 99,
   currency: 'USD',
   items: [
     {
       item_name: 'QuitTheApp',
-      price: 295,
+      price: 99,
       quantity: 1
     }
   ]
@@ -55,17 +55,17 @@ Example payload for the premium/bundle package:
 {
   event: 'purchase',
   transaction_id: '<stripe checkout session id>',
-  value: 394,
+  value: 148,
   currency: 'USD',
   items: [
     {
       item_name: 'QuitTheApp',
-      price: 295,
+      price: 99,
       quantity: 1
     },
     {
       item_name: 'Done For You',
-      price: 99,
+      price: 49,
       quantity: 1
     }
   ]

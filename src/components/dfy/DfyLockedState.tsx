@@ -23,8 +23,8 @@ export function DfyLockedState({ onUpgrade, isLoading = false, error }: DfyLocke
             {t("We set up your audience marketing materials, launch videos, reply templates, and selling page so you can launch faster.")}</p>
           <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
             <p className="text-xs uppercase tracking-wide text-slate-400">{t("Upgrade price")}</p>
-            <p className="mt-1 text-3xl font-black">$99</p>
-            <p className="mt-1 text-sm text-slate-300">{t("Add to your $295 Launch Kit")}</p>
+            <p className="mt-1 text-3xl font-black"><s className="mr-2 text-lg font-bold text-slate-400">$99</s>$49</p>
+            <p className="mt-1 text-sm text-slate-300">{t("Add to your $99 Launch Kit")}</p>
           </div>
         </div>
         <div className="p-6 sm:p-8">
@@ -53,7 +53,7 @@ export function DfyLockedState({ onUpgrade, isLoading = false, error }: DfyLocke
             isLoading={isLoading}
             className="mt-6 bg-dashboard-rider hover:bg-dashboard-rider-dark"
           >
-            {t("YES, DO IT FOR ME +$99")}</Button>
+            {t("YES, DO IT FOR ME +$49")}</Button>
         </div>
       </div>
     </DashboardCard>

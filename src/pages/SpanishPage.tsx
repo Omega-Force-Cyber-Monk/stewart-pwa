@@ -206,7 +206,7 @@ function SpanishNavbar({ openPricingModal }: { openPricingModal: () => void }) {
                     onClick={openPricingModal}
                     className="cursor-pointer bg-[#16a34a] hover:bg-[#15803d] text-white font-bold py-2.5 px-6 rounded-md transition-colors text-sm shadow-lg"
                   >
-                    QUIERO EMPEZAR MI NEGOCIO POR $295
+                    QUIERO EMPEZAR MI NEGOCIO POR $99
                   </button>
                 </>
               )}
@@ -320,7 +320,7 @@ function SpanishNavbar({ openPricingModal }: { openPricingModal: () => void }) {
                 }}
                 className="cursor-pointer bg-[#16a34a] hover:bg-[#15803d] text-white font-bold py-3 px-6 rounded-md transition-colors w-full mt-4 min-h-[52px]"
               >
-                QUIERO EMPEZAR MI NEGOCIO POR $295
+                QUIERO EMPEZAR MI NEGOCIO POR $99
               </button>
             </>
           )}
@@ -398,7 +398,7 @@ function HeroBanner({ openPricingModal }: { openPricingModal: () => void }) {
                   className="cursor-pointer bg-[#22c55e] hover:bg-[#16a34a] text-[#040a23] font-bold py-[clamp(0.875rem,1.2vw,1rem)] px-[clamp(1.25rem,2vw,2rem)] rounded-[clamp(0.375rem,0.5vw,0.5rem)] transition-colors shadow-lg shadow-[#22c55e]/30 flex items-center justify-between group w-full sm:w-auto text-[clamp(0.875rem,1.1vw,1.125rem)] min-h-[52px]"
                 >
                   <span className="text-left leading-snug pr-4 uppercase">
-                    QUIERO EMPEZAR MI NEGOCIO POR $295
+                    QUIERO EMPEZAR MI NEGOCIO POR $99
                   </span>
                   <div className="bg-[#040a23] rounded-full p-[clamp(0.2rem,0.3vw,0.3rem)] ml-[clamp(0.75rem,1vw,1rem)] group-hover:translate-x-1 transition-transform shrink-0">
                     <ChevronRight className="text-[#22c55e] w-[clamp(1.1rem,1.2vw,1.3rem)] h-[clamp(1.1rem,1.2vw,1.3rem)]" />
@@ -410,7 +410,7 @@ function HeroBanner({ openPricingModal }: { openPricingModal: () => void }) {
                   className="cursor-pointer bg-[#22c55e] hover:bg-[#16a34a] text-[#040a23] font-bold py-[clamp(0.875rem,1.2vw,1rem)] px-[clamp(1.25rem,2vw,2rem)] rounded-[clamp(0.375rem,0.5vw,0.5rem)] transition-colors shadow-lg shadow-[#22c55e]/30 flex items-center justify-between group w-full sm:w-auto text-[clamp(0.875rem,1.1vw,1.125rem)] min-h-[52px]"
                 >
                   <span className="text-left leading-snug pr-4 uppercase">
-                    QUIERO EMPEZAR MI NEGOCIO POR $295
+                    QUIERO EMPEZAR MI NEGOCIO POR $99
                   </span>
                   <div className="bg-[#040a23] rounded-full p-[clamp(0.2rem,0.3vw,0.3rem)] ml-[clamp(0.75rem,1vw,1rem)] group-hover:translate-x-1 transition-transform shrink-0">
                     <ChevronRight className="text-[#22c55e] w-[clamp(1.1rem,1.2vw,1.3rem)] h-[clamp(1.1rem,1.2vw,1.3rem)]" />
@@ -626,7 +626,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       icon: Lock,
       title: "Paso 1: Obtén acceso",
       description:
-        "Compra el sistema DIY por $295 y entra de inmediato al Panel de Lanzamiento™ y a todos los recursos para comenzar.",
+        "Compra el sistema DIY por $99 (antes $295) y entra de inmediato al Panel de Lanzamiento™ y a todos los recursos para comenzar.",
     },
     {
       number: 2,
@@ -640,7 +640,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       icon: Rocket,
       title: "Paso 3: Configura y empieza",
       description:
-        "Sigue las instrucciones para configurar tu sistema de reservas y tu página personalizada. Si quieres ayuda adicional, puedes agregar la opción \"Lo hacemos por ti\" por $99.",
+        "Sigue las instrucciones para configurar tu sistema de reservas y tu página personalizada. Si quieres ayuda adicional, puedes agregar la opción \"Lo hacemos por ti\" por $49 (antes $99).",
     },
   ];
 
@@ -686,7 +686,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                         onClick={openDfyModal}
                         className="mt-3 rounded-md bg-[#22c55e] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#16a34a]"
                       >
-                        MEJORA OPCIONAL: LO HACEMOS POR TI — SOLO $99
+                        MEJORA OPCIONAL: LO HACEMOS POR TI — SOLO $49 (ANTES $99)
                       </button>
                     )}
                   </div>
@@ -789,9 +789,9 @@ function HowItWorksAndFaqSection({
 }) {
   const faqs = [
     {
-      question: "¿Los $295 son realmente un solo pago?",
+      question: "¿Los $99 son realmente un solo pago?",
       answer:
-        "Sí. Pagas $295 una sola vez por el sistema DIY de Quit TheApp. No hay una cuota mensual de plataforma de Quit TheApp. También puedes agregar la opción \"Lo hacemos por ti\" por $99. Como en cualquier negocio, puedes tener otros gastos como procesamiento de pagos, seguro comercial, licencias, combustible, mantenimiento y otras herramientas que decidas usar.",
+        "Sí. Pagas $99 (antes $295) una sola vez por el sistema DIY de Quit TheApp. No hay una cuota mensual de plataforma de Quit TheApp. También puedes agregar la opción \"Lo hacemos por ti\" por $49 (antes $99). Como en cualquier negocio, puedes tener otros gastos como procesamiento de pagos, seguro comercial, licencias, combustible, mantenimiento y otras herramientas que decidas usar.",
     },
     {
       question: "¿Mi página personalizada y el alojamiento están incluidos?",
@@ -806,7 +806,7 @@ function HowItWorksAndFaqSection({
     {
       question: "¿Necesito saber de tecnología?",
       answer:
-        "No. El sistema te guía paso a paso para configurar la información de tu negocio, tus preferencias de reserva y tu página personalizada. Y si quieres más ayuda, puedes agregar la opción \"Lo hacemos por ti\" por $99.",
+        "No. El sistema te guía paso a paso para configurar la información de tu negocio, tus preferencias de reserva y tu página personalizada. Y si quieres más ayuda, puedes agregar la opción \"Lo hacemos por ti\" por $49 (antes $99).",
     },
     {
       question: "¿Qué pasa si no funciona para mí?",
@@ -873,6 +873,7 @@ function HowItWorksAndFaqSection({
 
                   <div className="flex flex-row items-center gap-4 lg:gap-5 mt-4 mb-6">
                     <LaunchPrice
+                      oldPrice={LAUNCH_PRICING.oldBase}
                       label="PRECIO DE LANZAMIENTO"
                       priceClassName="text-[3.5rem] lg:text-[4.5rem] text-[#22c55e] tracking-tight"
                       oldClassName="text-white/50"
@@ -881,7 +882,7 @@ function HowItWorksAndFaqSection({
                     <div className="text-white/80 text-[10px] lg:text-[11px] font-medium leading-[1.3] border-l border-white/20 pl-4 py-1">
                       <strong className="text-white font-bold block mb-1">Un solo pago.</strong>
                       Incluye el sistema completo DIY de Quit TheApp<br />y tu página personalizada.<br />
-                      También puedes agregar "Lo hacemos por ti"<br />por {LAUNCH_PRICING.addon}.
+                      También puedes agregar "Lo hacemos por ti"<br />por <s className="opacity-60">{LAUNCH_PRICING.oldAddon}</s> {LAUNCH_PRICING.addon}.
                     </div>
                   </div>
                 </div>
@@ -899,7 +900,7 @@ function HowItWorksAndFaqSection({
                     className="cursor-pointer bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-4 px-5 rounded-xl transition-colors flex items-center justify-between group w-full text-left shadow-lg mb-6"
                   >
                     <span className="text-[1rem] lg:text-[1.05rem] uppercase leading-tight w-full pr-2">
-                      QUIERO EMPEZAR MI NEGOCIO — $295
+                      QUIERO EMPEZAR MI NEGOCIO — $99
                     </span>
                     <ArrowRight className="w-6 h-6 shrink-0 group-hover:translate-x-1 transition-transform" />
                   </button>
@@ -908,7 +909,7 @@ function HowItWorksAndFaqSection({
                     className="cursor-pointer bg-[#0b1021] hover:bg-[#111827] border border-[#22c55e] text-white font-bold py-4 px-5 rounded-xl transition-colors flex items-center justify-between group w-full text-left shadow-lg mb-6"
                   >
                     <span className="text-[1rem] lg:text-[1.05rem] uppercase leading-tight w-full pr-2">
-                      LO HACEMOS POR TI — $394 TOTAL
+                      LO HACEMOS POR TI — $148 TOTAL
                     </span>
                     <ArrowRight className="w-6 h-6 shrink-0 group-hover:translate-x-1 transition-transform" />
                   </button>

@@ -7,7 +7,7 @@ export type SellingPageAudience = "main" | "women" | "50+" | "couples" | "spanis
 
 /**
  * Explicit audience-to-Done-For-You asset mapping.
- * Each selling page resolves to its approved $99 Done For You Upgrade preview.
+ * Each selling page resolves to its approved $49 Done For You Upgrade preview.
  */
 export const DFY_AUDIENCE_ASSET_MAP: Record<SellingPageAudience, string> = {
   main: dfyMain,

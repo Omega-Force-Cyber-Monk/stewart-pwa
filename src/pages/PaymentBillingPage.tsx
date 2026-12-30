@@ -40,9 +40,12 @@ function category(payment: PaymentRecord) {
 }
 
 function product(payment: PaymentRecord) {
-  return category(payment) === "Add-Ons"
-    ? "Done For You Upgrade — $99"
-    : `${payment.items[0]?.name || "Private Transportation Business"}`;
+  const addon = payment.items.find((item) => item.type.toLowerCase().includes("addon"));
+  if (!addon) return payment.items[0]?.name || "Private Transportation Business";
+  // Show what this order was charged; earlier orders were placed at a different price.
+  return addon.unitAmount
+    ? `Done For You Upgrade — $${addon.unitAmount / 100}`
+    : "Done For You Upgrade";
 }
 
 export default function PaymentBillingPage() {

@@ -184,7 +184,7 @@ export default function AdminDriverDetailsPage() {
             label: "Purchase",
             ok: Boolean(driver.purchase?.hasPaidPurchase),
             text: driver.purchase?.hasPaidPurchase
-              ? driver.purchase.addonPurchased ? "System + Done For You" : "System ($295)"
+              ? driver.purchase.addonPurchased ? "System + Done For You" : "System"
               : "No purchase",
           },
         ].map((item) => (

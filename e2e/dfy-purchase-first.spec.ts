@@ -35,7 +35,7 @@ test.describe.serial("DFY Purchase-First E2E Customer Journey", () => {
     // Verify package options and pricing
     await expect(page.getByText("Do It Yourself")).toBeVisible();
     await expect(page.getByText("Done For You Upgrade")).toBeVisible();
-    await expect(page.getByText("YES, DO IT FOR ME +$99")).toBeVisible();
+    await expect(page.getByText("YES, DO IT FOR ME +$49")).toBeVisible();
 
     // Fill guest email
     await page.locator("#guest-checkout-email").fill(customerEmail);
@@ -48,7 +48,7 @@ test.describe.serial("DFY Purchase-First E2E Customer Journey", () => {
       await route.fulfill({ response, json: checkoutResponse });
     });
 
-    // Click "YES, DO IT FOR ME +$99"
+    // Click "YES, DO IT FOR ME +$49"
     await page.getByRole("button", { name: /YES, DO IT FOR ME/i }).click();
 
     // Verify Stripe checkout URL was generated and session created

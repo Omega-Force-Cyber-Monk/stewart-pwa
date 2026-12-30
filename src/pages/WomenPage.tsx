@@ -168,7 +168,7 @@ function HeroBanner({ openPricingModal }: { openPricingModal: () => void }) {
                   className="cursor-pointer bg-[#f42661] hover:bg-[#d91950] text-white font-bold py-[clamp(0.875rem,1.2vw,1rem)] px-[clamp(1.25rem,2vw,2rem)] rounded-[clamp(0.375rem,0.5vw,0.5rem)] transition-colors shadow-lg shadow-[#f42661]/30 flex items-center justify-between group w-full sm:w-auto text-[clamp(0.875rem,1.1vw,1.125rem)] min-h-[52px]"
                 >
                   <span className="text-left leading-snug">
-                    Start My Transportation Business™ — $295
+                    Start My Transportation Business™ — $99
                   </span>
                   <div className="bg-white rounded-full p-[clamp(0.2rem,0.3vw,0.3rem)] ml-[clamp(0.75rem,1vw,1rem)] group-hover:translate-x-1 transition-transform shrink-0">
                     <ChevronRight className="text-[#f42661] w-[clamp(1.1rem,1.2vw,1.3rem)] h-[clamp(1.1rem,1.2vw,1.3rem)]" />
@@ -180,7 +180,7 @@ function HeroBanner({ openPricingModal }: { openPricingModal: () => void }) {
                   className="cursor-pointer bg-[#f42661] hover:bg-[#d91950] text-white font-bold py-[clamp(0.875rem,1.2vw,1rem)] px-[clamp(1.25rem,2vw,2rem)] rounded-[clamp(0.375rem,0.5vw,0.5rem)] transition-colors shadow-lg shadow-[#f42661]/30 flex items-center justify-between group w-full sm:w-auto text-[clamp(0.875rem,1.1vw,1.125rem)] min-h-[52px]"
                 >
                   <span className="text-left leading-snug">
-                    Start My Transportation Business™ — $295
+                    Start My Transportation Business™ — $99
                   </span>
                   <div className="bg-white rounded-full p-[clamp(0.2rem,0.3vw,0.3rem)] ml-[clamp(0.75rem,1vw,1rem)] group-hover:translate-x-1 transition-transform shrink-0">
                     <ChevronRight className="text-[#f42661] w-[clamp(1.1rem,1.2vw,1.3rem)] h-[clamp(1.1rem,1.2vw,1.3rem)]" />
@@ -510,7 +510,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
       number: 1,
       icon: Lock,
       title: "Get Access",
-      description: "Purchase the $295 DIY system and get instant access to your launch resources.",
+      description: "Purchase the $99 DIY system (was $295) and get instant access to your launch resources.",
     },
     {
       number: 2,
@@ -522,7 +522,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
       number: 3,
       icon: Rocket,
       title: "Build & Launch",
-      description: "Follow the guided process to create and launch your personalized selling page. Need help? Add the optional $99 We Do It for You upgrade.",
+      description: "Follow the guided process to create and launch your personalized selling page. Need help? Add the optional $49 We Do It for You upgrade (was $99).",
     },
   ];
 
@@ -544,12 +544,12 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
       answer: "Use the included Client Acquisition Center™ with QR cards, outreach templates, and local strategies to attract initial clients.",
     },
     {
-      question: "Is the $295 really a one-time payment?",
-      answer: "Yes. The $295 DIY system is a one-time payment with no monthly platform fees.",
+      question: "Is the $99 really a one-time payment?",
+      answer: "Yes. The DIY system is now $99 (was $295), a one-time payment with no monthly platform fees.",
     },
     {
       question: "I'm not tech savvy. Can I still do this?",
-      answer: "Absolutely. The system includes step-by-step guidance. If you prefer, you can add the $99 'We Do It for You' upgrade for additional setup assistance.",
+      answer: "Absolutely. The system includes step-by-step guidance. If you prefer, you can add the $49 'We Do It for You' upgrade (was $99) for additional setup assistance.",
     },
     {
       question: "What if it doesn't work for me?",
@@ -608,7 +608,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
                         onClick={openDfyModal}
                         className="mt-3 rounded-lg bg-[#f42661] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#d91950]"
                       >
-                        OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $99
+                        OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $49 (WAS $99)
                       </button>
                     )}
                   </div>
@@ -697,6 +697,7 @@ function FooterCTASection({
             <div className="flex flex-col mb-4">
               <div className="flex items-baseline gap-3 flex-wrap">
                 <LaunchPrice
+                  oldPrice={LAUNCH_PRICING.oldBase}
                   priceClassName="text-[clamp(2.5rem,4vw,3rem)] text-[#f42661]"
                   oldClassName="text-slate-400"
                   labelClassName="text-[#f42661]"
@@ -707,7 +708,7 @@ function FooterCTASection({
               </div>
               <span className="text-slate-300 text-xs mt-2 leading-snug max-w-[280px]">
                 Includes the complete QuitTheApp DIY launch system and personalized driver selling page.<br />
-                <span className="mt-2 block opacity-80">Optional {LAUNCH_PRICING.addon} We Do It for You upgrade available.</span>
+                <span className="mt-2 block opacity-80">Optional <s className="opacity-60">{LAUNCH_PRICING.oldAddon}</s> {LAUNCH_PRICING.addon} We Do It for You upgrade available.</span>
               </span>
             </div>
           </div>
@@ -720,7 +721,7 @@ function FooterCTASection({
                   onClick={openPricingModal}
                   className="cursor-pointer bg-[#f42661] hover:bg-[#d91950] text-white font-bold py-4 px-5 rounded-[0.5rem] transition-colors shadow-lg shadow-[#f42661]/20 flex items-center justify-center gap-4 w-full text-base sm:text-lg mb-4 min-h-[56px]"
                 >
-                  <span>START MY BUSINESS — $295</span>
+                  <span>START MY BUSINESS — $99</span>
                   <div className="bg-white rounded-full p-1 shrink-0">
                     <ChevronRight className="w-5 h-5 text-[#f42661] stroke-[3]" />
                   </div>
@@ -729,7 +730,7 @@ function FooterCTASection({
                 onClick={openDfyModal}
                 className="cursor-pointer bg-[#0f172a] hover:bg-[#111827] border border-[#f42661] text-white font-bold py-4 px-5 rounded-[0.5rem] transition-colors shadow-lg shadow-[#f42661]/20 flex items-center justify-center gap-4 w-full text-base sm:text-lg mb-4 min-h-[56px]"
               >
-                <span>DO IT FOR ME — $394 TOTAL</span>
+                <span>DO IT FOR ME — $148 TOTAL</span>
                 <div className="bg-white rounded-full p-1 shrink-0">
                   <ChevronRight className="w-5 h-5 text-[#f42661] stroke-[3]" />
                 </div>
@@ -867,7 +868,7 @@ function Navbar({ openPricingModal }: { openPricingModal: () => void }) {
                         btnClass,
                       )}
                     >
-                      Start My Business — $295
+                      Start My Business — $99
                     </button>
                   </>
                 )}
@@ -968,7 +969,7 @@ function Navbar({ openPricingModal }: { openPricingModal: () => void }) {
                   btnClass,
                 )}
               >
-                Start My Business — $295
+                Start My Business — $99
               </button>
             </>
           )}

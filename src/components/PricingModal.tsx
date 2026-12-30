@@ -101,6 +101,7 @@ export function PricingModal({
           "Error al iniciar el pago. Por favor, verifica tu conexión.",
         plan1Tag: "Hazlo tú mismo",
         plan1Title: "Kit de Lanzamiento",
+        plan1PriceLabel: "PRECIO DE LANZAMIENTO",
         plan1Interval: "pago único",
         plan1Features: [
           "Kit completo de herramientas de lanzamiento",
@@ -132,17 +133,17 @@ export function PricingModal({
         dfyServiceBadge: "SERVICIO COMPLETO",
         dfyBaseLine: "Kit de Lanzamiento",
         dfyAddonLine: "Mejora Lo Hacemos Por Ti",
-        dfyCheckoutCta: "SÍ, HÁGANLO POR MÍ — $394 EN TOTAL",
+        dfyCheckoutCta: `SÍ, HÁGANLO POR MÍ — ${LAUNCH_PRICING.total} EN TOTAL`,
         plan2ViewDetails: "Ver Detalles del Paquete Adicional",
         stripeNote:
           "Pago seguro a través de Stripe. No se te cobrará hasta que confirmes en la página siguiente.",
         dfyTitle: "Mejora Hecha Para Ti QuitTheApp",
-        dfyBottomCta: "AGREGA LA MEJORA HECHA PARA TI DE $99",
-        dfyBottomSub: "$295 Kit Base + $99 Hecho Por Ti = $394 Total",
+        dfyBottomCta: `AGREGA LA MEJORA HECHA PARA TI DE ${LAUNCH_PRICING.addon}`,
+        dfyBottomSub: `${LAUNCH_PRICING.base} Kit Base + ${LAUNCH_PRICING.addon} Hecho Por Ti = ${LAUNCH_PRICING.total} Total`,
         totalLabel: "Total hoy:",
         dfyCheckoutTitle: "Finalizar Compra — Mejora Hecha Para Ti",
         dfyCheckoutSubtitle:
-          "Pago único. Kit de Lanzamiento Base ($295) + Mejora Hecha Para Ti ($99).",
+          `Pago único. Kit de Lanzamiento Base (${LAUNCH_PRICING.base}) + Mejora Hecha Para Ti (${LAUNCH_PRICING.addon}).`,
         dfySwitchPlan: "← Ver todas las opciones de paquetes",
         dfyReturnLink: "Volver a los ejemplos de marketing",
         share: "Compartir",
@@ -165,6 +166,7 @@ export function PricingModal({
           "Failed to start checkout. Please check your connection.",
         plan1Tag: "Do It Yourself",
         plan1Title: "Launch Kit",
+        plan1PriceLabel: "LAUNCH PRICE",
         plan1Interval: "one-time",
         plan1Features: [
           "Full launch system toolkit",
@@ -196,17 +198,17 @@ export function PricingModal({
         dfyServiceBadge: "FULL SERVICE",
         dfyBaseLine: "Launch Kit",
         dfyAddonLine: "Done For You Upgrade",
-        dfyCheckoutCta: "YES, DO IT FOR ME — $394 TOTAL",
+        dfyCheckoutCta: `YES, DO IT FOR ME — ${LAUNCH_PRICING.total} TOTAL`,
         plan2ViewDetails: "View Add-on Details",
         stripeNote:
           "Secure payment via Stripe. You won't be charged until you confirm on the next page.",
         dfyTitle: "QuitTheApp Done For You Upgrade",
-        dfyBottomCta: "ADD THE $99 DONE FOR YOU UPGRADE",
-        dfyBottomSub: "$295 Base Kit + $99 Done For You = $394 Total",
+        dfyBottomCta: `ADD THE ${LAUNCH_PRICING.addon} DONE FOR YOU UPGRADE`,
+        dfyBottomSub: `${LAUNCH_PRICING.base} Base Kit + ${LAUNCH_PRICING.addon} Done For You = ${LAUNCH_PRICING.total} Total`,
         totalLabel: "Total due today:",
         dfyCheckoutTitle: "Done For You Upgrade Checkout",
         dfyCheckoutSubtitle:
-          "One-time payment. Base Launch Kit ($295) + Done For You Upgrade ($99).",
+          `One-time payment. Base Launch Kit (${LAUNCH_PRICING.base}) + Done For You Upgrade (${LAUNCH_PRICING.addon}).`,
         dfySwitchPlan: "← View all package options",
         dfyReturnLink: "Back to marketing examples",
         share: "Share",
@@ -398,15 +400,15 @@ export function PricingModal({
                 <div className="mb-4 bg-[#12143A]/80 border border-[#00E5FF22] rounded-lg p-3">
                   <div className="flex justify-between items-baseline mb-1 text-sm">
                     <span className="text-slate-300">{content.dfyBaseLine}:</span>
-                    <span className="font-semibold text-white">{LAUNCH_PRICING.base}</span>
+                    <span className="font-semibold text-white"><s className="mr-1.5 text-slate-400">{LAUNCH_PRICING.oldBase}</s>{LAUNCH_PRICING.base}</span>
                   </div>
                   <div className="flex justify-between items-baseline mb-2 text-sm">
                     <span className="text-[#04B5A3] font-medium">{content.dfyAddonLine}:</span>
-                    <span className="font-semibold text-[#04B5A3]">{LAUNCH_PRICING.addon}</span>
+                    <span className="font-semibold text-[#04B5A3]"><s className="mr-1.5 text-slate-400">{LAUNCH_PRICING.oldAddon}</s>{LAUNCH_PRICING.addon}</span>
                   </div>
                   <div className="border-t border-[#00E5FF33] pt-2 flex justify-between items-baseline">
                     <span className="text-sm font-bold text-white">{content.totalLabel}</span>
-                    <span className="text-2xl font-extrabold text-[#04B5A3]">$394</span>
+                    <span className="text-2xl font-extrabold text-[#04B5A3]"><s className="mr-2 text-sm font-bold text-slate-400">{LAUNCH_PRICING.oldTotal}</s>{LAUNCH_PRICING.total}</span>
                   </div>
                 </div>
 
@@ -473,6 +475,8 @@ export function PricingModal({
 
                 <div className="mb-4">
                   <LaunchPrice
+                    oldPrice={LAUNCH_PRICING.oldBase}
+                    label={content.plan1PriceLabel}
                     priceClassName="text-4xl text-white"
                     oldClassName="text-slate-400"
                     labelClassName="text-cyan-400"
@@ -541,6 +545,7 @@ export function PricingModal({
 
                 <div className="mb-1">
                   <LaunchPrice
+                    oldPrice={LAUNCH_PRICING.oldAddon}
                     price={LAUNCH_PRICING.addon}
                     label={content.plan2PriceLabel}
                     priceClassName="text-4xl text-white"
@@ -608,6 +613,11 @@ export function PricingModal({
           <div className="w-full max-w-5xl flex justify-between items-center mb-2 gap-4 flex-shrink-0 z-10">
             <span className="text-white font-bold text-sm sm:text-base tracking-tight truncate">
               {content.dfyTitle}
+            </span>
+            {/* The preview graphics still show the previous price, so state the current one here. */}
+            <span className="shrink-0 whitespace-nowrap text-sm sm:text-base font-extrabold text-[#04B5A3]">
+              <s className="mr-1.5 text-slate-400">{LAUNCH_PRICING.oldAddon}</s>
+              {LAUNCH_PRICING.addon}
             </span>
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <button

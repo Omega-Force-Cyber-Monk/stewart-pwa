@@ -187,7 +187,7 @@ function SeniorNavbar({ openPricingModal }: { openPricingModal: () => void }) {
                     onClick={openPricingModal}
                     className="cursor-pointer bg-[#15803d] hover:bg-[#166534] text-white font-bold py-2.5 px-6 rounded-md transition-colors text-sm shadow-lg"
                   >
-                    Start My Private Transportation Business™ — $295
+                    Start My Private Transportation Business™ — $99
                   </button>
                 </>
               )}
@@ -303,7 +303,7 @@ function SeniorNavbar({ openPricingModal }: { openPricingModal: () => void }) {
                 }}
                 className="cursor-pointer bg-[#15803d] hover:bg-[#166534] text-white font-bold py-3 px-6 rounded-md transition-colors w-full mt-4 min-h-[52px]"
               >
-                Start My Private Transportation Business™ — $295
+                Start My Private Transportation Business™ — $99
               </button>
             </>
           )}
@@ -634,7 +634,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       number: 1,
       icon: Lock,
       title: "Get Access",
-      description: "Purchase the $295 DIY system\nand receive immediate access\nto the launch resources.",
+      description: "Purchase the $99 DIY system\n(was $295) and receive immediate\naccess to the launch resources.",
     },
     {
       number: 2,
@@ -648,7 +648,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       icon: Rocket,
       title: "Build and Launch",
       description:
-        "Follow the step-by-step guidance\nto create your booking flow and\npersonalized selling page. Want\nhelp getting ready to launch? Add\nthe optional $99 Done For You\nLaunch Upgrade.",
+        "Follow the step-by-step guidance\nto create your booking flow and\npersonalized selling page. Want\nhelp getting ready to launch? Add\nthe optional $49 Done For You\nLaunch Upgrade (was $99).",
     },
   ];
 
@@ -694,7 +694,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                         onClick={openDfyModal}
                         className="mt-3 rounded-md bg-[#39b54a] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#2e9c3c]"
                       >
-                        OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $99
+                        OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $49 (WAS $99)
                       </button>
                     )}
                   </div>
@@ -743,19 +743,19 @@ function ProvenModelAndFaqSection() {
   const faqs = [
     {
       question: "Do I need rideshare or transportation experience?",
-      answer: "No. The $295 QuitTheApp system includes step-by-step guidance so you can complete the setup yourself. Prefer to have everything handled for you? Add the optional $99 We Do It for You upgrade, and our team will complete the setup."
+      answer: "No. The $99 QuitTheApp system includes step-by-step guidance so you can complete the setup yourself. Prefer to have everything handled for you? Add the optional $49 We Do It for You upgrade, and our team will complete the setup."
     },
     {
       question: "Do I need experience with websites or technology?",
-      answer: "No. The $295 QuitTheApp system includes step-by-step guidance so you can complete the setup yourself. Prefer to have everything handled for you? Add the optional $99 We Do It for You upgrade, and our team will complete the setup."
+      answer: "No. The $99 QuitTheApp system includes step-by-step guidance so you can complete the setup yourself. Prefer to have everything handled for you? Add the optional $49 We Do It for You upgrade, and our team will complete the setup."
     },
     {
       question: "How quickly can I get my system?",
-      answer: "Launch timing depends on how quickly you complete the setup steps and provide the required business information. Customers who purchase the optional $99 We Do It for You upgrade will receive a separate setup timeline after all required details are submitted."
+      answer: "Launch timing depends on how quickly you complete the setup steps and provide the required business information. Customers who purchase the optional $49 We Do It for You upgrade will receive a separate setup timeline after all required details are submitted."
     },
     {
-      question: "Is the $295 really a one-time payment?",
-      answer: "Yes. The $295 QuitTheApp DIY system is a one-time payment with no monthly QuitTheApp platform fee. An optional $99 We Do It for You upgrade is available. Normal business expenses such as scheduling software, payment processing, commercial insurance, licensing, fuel, vehicle maintenance, and other operating costs may still apply."
+      question: "Is the $99 really a one-time payment?",
+      answer: "Yes. The QuitTheApp DIY system is now $99 (was $295), a one-time payment with no monthly QuitTheApp platform fee. An optional We Do It for You upgrade is available for $49 (was $99). Normal business expenses such as scheduling software, payment processing, commercial insurance, licensing, fuel, vehicle maintenance, and other operating costs may still apply."
     },
     {
       question: "What if I'm not in a major city?",
@@ -873,6 +873,7 @@ function FooterCTASection({
           <div className="flex flex-col justify-center lg:border-l border-slate-800 lg:pl-10">
             <div className="flex items-baseline gap-3 mb-2">
               <LaunchPrice
+                oldPrice={LAUNCH_PRICING.oldBase}
                 priceClassName="text-[2.5rem] text-[#39b54a] tracking-tight"
                 oldClassName="text-slate-400"
                 labelClassName="text-[#39b54a]"
@@ -883,7 +884,7 @@ function FooterCTASection({
               Includes the complete QuitTheApp DIY launch system.
             </p>
             <p className="text-slate-300 text-sm mb-5 font-medium">
-              Want help getting ready to launch? Add the <span className="text-[#39b54a] font-bold">{LAUNCH_PRICING.addon} Done For You Launch Upgrade.</span>
+              Want help getting ready to launch? Add the <s className="opacity-60">{LAUNCH_PRICING.oldAddon}</s> <span className="text-[#39b54a] font-bold">{LAUNCH_PRICING.addon} Done For You Launch Upgrade.</span>
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
               {benefits.map((benefit, i) => (
@@ -904,7 +905,7 @@ function FooterCTASection({
                 onClick={openPricingModal}
                 className="cursor-pointer w-full bg-[#39b54a] hover:bg-[#2e9c3c] text-white font-extrabold py-3 px-5 rounded-md transition-colors flex items-center justify-between group text-sm mb-6 min-h-[52px]"
               >
-                <span className="text-center w-full">START MY BUSINESS — $295</span>
+                <span className="text-center w-full">START MY BUSINESS — $99</span>
                 <div className="bg-white rounded-full p-1 ml-3 shrink-0 transition-transform group-hover:translate-x-1">
                   <ArrowRight className="w-4 h-4 text-[#39b54a] stroke-[3]" />
                 </div>
@@ -913,7 +914,7 @@ function FooterCTASection({
                 onClick={openDfyModal}
                 className="cursor-pointer w-full bg-[#0f172a] hover:bg-[#111827] border border-[#39b54a] text-white font-extrabold py-3 px-5 rounded-md transition-colors flex items-center justify-between group text-sm mb-6 min-h-[52px]"
               >
-                <span className="text-center w-full">DO IT FOR ME — $394 TOTAL</span>
+                <span className="text-center w-full">DO IT FOR ME — $148 TOTAL</span>
                 <div className="bg-white rounded-full p-1 ml-3 shrink-0 transition-transform group-hover:translate-x-1">
                   <ArrowRight className="w-4 h-4 text-[#39b54a] stroke-[3]" />
                 </div>

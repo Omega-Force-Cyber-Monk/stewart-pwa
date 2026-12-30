@@ -5,6 +5,7 @@ const entries = `
 Enter your registered email address below, and we will send you a 6-digit OTP code to safely reset your password.|Ingresa el correo de tu cuenta. Te enviaremos un código de 6 dígitos para restablecer tu contraseña.
 Sign in to your QuitTheApp account to manage your business, launch tools, resources, and support.|Inicia sesión en QuitTheApp para administrar tu negocio, herramientas, recursos y soporte.
 Complete your verification by entering your 6-digit OTP code and choose a secure new password for your account.|Ingresa el código de 6 dígitos y elige una contraseña nueva y segura para tu cuenta.
+QuitTheApp System — $99|Sistema QuitTheApp — $99
 QuitTheApp System — $295|Sistema QuitTheApp — $295
 Checking your payment|Verificando tu pago
 Your purchase has been confirmed.|Tu compra está confirmada.
@@ -39,7 +40,7 @@ Yes. Advance reservations are subject to availability.|Sí. Las reservas anticip
 Account|Cuenta
 Account is not verified.|La cuenta no está verificada.
 Acuity booking URL is required when connected.|Se requiere el enlace de reservas de Acuity cuando está conectado.
-Add to your $295 Launch Kit|Añádelo a tu paquete de lanzamiento de $295
+Add to your $99 Launch Kit|Añádelo a tu paquete de lanzamiento de $99
 Local Private Rides|Viajes privados locales
 Airport Rides|Viajes al aeropuerto
 Local Experts|Expertos locales
@@ -146,6 +147,8 @@ Done|Listo
 Done For You|Lo hacemos por ti
 Done For You Marketing Kit|Kit de marketing hecho por nosotros
 Done For You Marketing Package|Paquete de marketing hecho por nosotros
+Done For You Upgrade|Mejora Lo hacemos por ti
+Done For You Upgrade — $49|Mejora Lo hacemos por ti — $49
 Done For You Upgrade — $99|Mejora Lo hacemos por ti — $99
 Door-to-door service|Servicio de puerta a puerta
 Download|Descargar
@@ -469,7 +472,7 @@ Will price change?|¿Cambiará el precio?
 Will the driver show up?|¿Llegará el conductor?
 Will vehicle be clean?|¿Estará limpio el vehículo?
 Works directory|Funciona directamente
-YES, DO IT FOR ME +$99|SÍ, HÁGANLO POR MÍ +$99
+YES, DO IT FOR ME +$49|SÍ, HÁGANLO POR MÍ +$49
 Yes|Sí
 Local rides, appointments, events, cruise ports, airport rides and longer trips.|Viajes locales, citas, eventos, puertos de cruceros, viajes al aeropuerto y viajes más largos.
 Yes. Round trips available.|Sí. Ofrecemos viajes de ida y vuelta.
