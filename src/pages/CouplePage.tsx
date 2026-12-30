@@ -39,6 +39,7 @@ import card4 from "../assets/4th card.jpg";
 import coupleHero from "../assets/coupleHero.png";
 import { getDfyUpgradeAsset } from "../config/dfyMapping";
 import { MarketingLanguageSwitch } from "../components/marketing/MarketingLanguageSwitch";
+import { PriceText } from "../components/marketing/PriceText";
 
 export default function CouplePage() {
   usePageMeta(
@@ -659,8 +660,8 @@ function LaunchKitAndFaqSection({
     { question: "Will this work in our city?", answer: "Yes. As long as there are people in your area who need dependable rides, this model can work. The demand for reliable private transportation is universal." },
     { question: "How is this different from rideshare apps?", answer: "You own the business. You set your own prices, keep 100% of the profits, and build a network of repeat, loyal clients instead of relying on an algorithm." },
     { question: "How do we get our first clients?", answer: "The launch kit includes a Relationship & Referral Strategy to help you leverage your existing network and community to get your very first bookings." },
-    { question: "Is the $99 really a one-time payment?", answer: "Yes! The system is now $99 (was $295). There are no monthly platform fees or ongoing subscriptions. You pay once for lifetime access to the system." },
-    { question: "What if we're not tech-savvy?", answer: "No problem. The system is designed to be plug-and-play, and if you want us to handle the technical setup, we offer a 'We Do It For You' upgrade for $49 (was $99)." },
+    { question: "Is the $99 really a one-time payment?", answer: "Yes! The system is now ~$295~ $99. There are no monthly platform fees or ongoing subscriptions. You pay once for lifetime access to the system." },
+    { question: "What if we're not tech-savvy?", answer: "No problem. The system is designed to be plug-and-play, and if you want us to handle the technical setup, we offer a 'We Do It For You' upgrade for ~$99~ $49." },
   ];
 
   return (
@@ -676,7 +677,7 @@ function LaunchKitAndFaqSection({
               <div className="w-8 h-8 rounded-full bg-[#060D64] text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">1</div>
               <div className="flex-1">
                 <h4 className="font-extrabold text-[#060D64] text-[15px] mb-1">Get Access</h4>
-                <p className="text-[#060D64] text-[12px] font-medium leading-relaxed pr-2">Purchase the $99 DIY system (was $295) and receive immediate access to the launch resources.</p>
+                <p className="text-[#060D64] text-[12px] font-medium leading-relaxed pr-2"><PriceText text="Purchase the ~$295~ $99 DIY system and receive immediate access to the launch resources." /></p>
               </div>
               <Lock className="w-8 h-8 text-[#060D64] shrink-0 opacity-80" strokeWidth={1.5} />
             </div>
@@ -737,7 +738,7 @@ function LaunchKitAndFaqSection({
             </div>
 
             <button onClick={openDfyModal || openPricingModal} className="mt-4 w-full text-left bg-[#eab308] rounded-xl p-4 flex items-center justify-between shadow-sm cursor-pointer hover:bg-[#ca8a04] transition-colors group">
-              <span className="text-[#060D64] font-extrabold text-[14px]">OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $49 (WAS $99)</span>
+              <span className="text-[#060D64] font-extrabold text-[14px]"><PriceText text="OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY ~$99~ $49" /></span>
               <Users className="w-6 h-6 text-[#060D64] opacity-80 group-hover:opacity-100 transition-opacity" />
             </button>
           </div>
@@ -766,7 +767,7 @@ function LaunchKitAndFaqSection({
                     >
                       <div className="overflow-hidden">
                         <p className="text-slate-600 text-[12.5px] p-3 pt-0 leading-relaxed font-medium">
-                          {faq.answer}
+                          <PriceText text={faq.answer} />
                         </p>
                       </div>
                     </div>
@@ -837,13 +838,13 @@ function FooterCTASection({
           <div className="flex flex-col items-center justify-center shrink-0 w-full lg:w-auto lg:min-w-[320px]">
             <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
               <button onClick={openPricingModal} className="w-full bg-[#eab308] hover:bg-[#ca8a04] text-[#0b0f19] font-extrabold py-4 px-5 rounded-xl flex items-center justify-between mb-1 cursor-pointer shadow-lg transition-colors group">
-                <span className="text-left w-full text-[14px] lg:text-[15px] leading-tight">START MY BUSINESS — $99</span>
+                <span className="text-left w-full text-[14px] lg:text-[15px] leading-tight"><PriceText text="START MY BUSINESS — ~$295~ $99" /></span>
                 <div className="w-8 h-8 rounded-full border-2 border-[#0b0f19] flex items-center justify-center shrink-0 group-hover:bg-[#0b0f19] group-hover:text-[#eab308] transition-colors ml-3">
                   <ArrowRight className="w-4 h-4" strokeWidth={3} />
                 </div>
               </button>
               <button onClick={openDfyModal} className="w-full bg-[#0b0f19] hover:bg-[#111827] border border-[#eab308] text-[#eab308] font-extrabold py-4 px-5 rounded-xl flex items-center justify-between mb-1 cursor-pointer shadow-lg transition-colors group">
-                <span className="text-left w-full text-[14px] lg:text-[15px] leading-tight">DO IT FOR ME — $148 TOTAL</span>
+                <span className="text-left w-full text-[14px] lg:text-[15px] leading-tight"><PriceText text="DO IT FOR ME — ~$394~ $148 TOTAL" /></span>
                 <div className="w-8 h-8 rounded-full border-2 border-[#eab308] flex items-center justify-center shrink-0 group-hover:bg-[#eab308] group-hover:text-[#0b0f19] transition-colors ml-3">
                   <ArrowRight className="w-4 h-4" strokeWidth={3} />
                 </div>

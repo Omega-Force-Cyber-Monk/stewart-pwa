@@ -34,6 +34,7 @@ import { useLogoutUserMutation } from "../store/api/Auth/auth.api";
 import spanishBanner from "../assets/spanishBanner.png";
 import { PaymentBadges } from "../components/common/PaymentBadges";
 import { LaunchPrice } from "../components/marketing/LaunchPrice";
+import { PriceText } from "../components/marketing/PriceText";
 import { LAUNCH_PRICING } from "../components/marketing/pricing";
 import spanishHero from "../assets/spanishHero.png";
 import { getDfyUpgradeAsset } from "../config/dfyMapping";
@@ -626,7 +627,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       icon: Lock,
       title: "Paso 1: Obtén acceso",
       description:
-        "Compra el sistema DIY por $99 (antes $295) y entra de inmediato al Panel de Lanzamiento™ y a todos los recursos para comenzar.",
+        "Compra el sistema DIY por ~$295~ $99 y entra de inmediato al Panel de Lanzamiento™ y a todos los recursos para comenzar.",
     },
     {
       number: 2,
@@ -640,7 +641,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       icon: Rocket,
       title: "Paso 3: Configura y empieza",
       description:
-        "Sigue las instrucciones para configurar tu sistema de reservas y tu página personalizada. Si quieres ayuda adicional, puedes agregar la opción \"Lo hacemos por ti\" por $49 (antes $99).",
+        "Sigue las instrucciones para configurar tu sistema de reservas y tu página personalizada. Si quieres ayuda adicional, puedes agregar la opción \"Lo hacemos por ti\" por ~$99~ $49.",
     },
   ];
 
@@ -678,7 +679,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                       {step.title}
                     </h4>
                     <p className="text-[#1a1f71] text-[11px] sm:text-[12px] leading-snug font-medium mt-1">
-                      {step.description}
+                      <PriceText text={step.description} />
                     </p>
                     {idx === 2 && (
                       <button
@@ -686,7 +687,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                         onClick={openDfyModal}
                         className="mt-3 rounded-md bg-[#22c55e] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#16a34a]"
                       >
-                        MEJORA OPCIONAL: LO HACEMOS POR TI — SOLO $49 (ANTES $99)
+                        <PriceText text="MEJORA OPCIONAL: LO HACEMOS POR TI — SOLO ~$99~ $49" />
                       </button>
                     )}
                   </div>
@@ -791,7 +792,7 @@ function HowItWorksAndFaqSection({
     {
       question: "¿Los $99 son realmente un solo pago?",
       answer:
-        "Sí. Pagas $99 (antes $295) una sola vez por el sistema DIY de Quit TheApp. No hay una cuota mensual de plataforma de Quit TheApp. También puedes agregar la opción \"Lo hacemos por ti\" por $49 (antes $99). Como en cualquier negocio, puedes tener otros gastos como procesamiento de pagos, seguro comercial, licencias, combustible, mantenimiento y otras herramientas que decidas usar.",
+        "Sí. Pagas ~$295~ $99 una sola vez por el sistema DIY de Quit TheApp. No hay una cuota mensual de plataforma de Quit TheApp. También puedes agregar la opción \"Lo hacemos por ti\" por ~$99~ $49. Como en cualquier negocio, puedes tener otros gastos como procesamiento de pagos, seguro comercial, licencias, combustible, mantenimiento y otras herramientas que decidas usar.",
     },
     {
       question: "¿Mi página personalizada y el alojamiento están incluidos?",
@@ -806,7 +807,7 @@ function HowItWorksAndFaqSection({
     {
       question: "¿Necesito saber de tecnología?",
       answer:
-        "No. El sistema te guía paso a paso para configurar la información de tu negocio, tus preferencias de reserva y tu página personalizada. Y si quieres más ayuda, puedes agregar la opción \"Lo hacemos por ti\" por $49 (antes $99).",
+        "No. El sistema te guía paso a paso para configurar la información de tu negocio, tus preferencias de reserva y tu página personalizada. Y si quieres más ayuda, puedes agregar la opción \"Lo hacemos por ti\" por ~$99~ $49.",
     },
     {
       question: "¿Qué pasa si no funciona para mí?",
@@ -852,7 +853,7 @@ function HowItWorksAndFaqSection({
                     </span>
                   </summary>
                   <p className="text-[#1a1f71] text-[12px] font-medium pt-2 pb-1 leading-relaxed pl-[2.1rem]">
-                    {faq.answer}
+                    <PriceText text={faq.answer} />
                   </p>
                 </details>
               ))}
@@ -900,7 +901,7 @@ function HowItWorksAndFaqSection({
                     className="cursor-pointer bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-4 px-5 rounded-xl transition-colors flex items-center justify-between group w-full text-left shadow-lg mb-6"
                   >
                     <span className="text-[1rem] lg:text-[1.05rem] uppercase leading-tight w-full pr-2">
-                      QUIERO EMPEZAR MI NEGOCIO — $99
+                      <PriceText text="QUIERO EMPEZAR MI NEGOCIO — ~$295~ $99" />
                     </span>
                     <ArrowRight className="w-6 h-6 shrink-0 group-hover:translate-x-1 transition-transform" />
                   </button>
@@ -909,7 +910,7 @@ function HowItWorksAndFaqSection({
                     className="cursor-pointer bg-[#0b1021] hover:bg-[#111827] border border-[#22c55e] text-white font-bold py-4 px-5 rounded-xl transition-colors flex items-center justify-between group w-full text-left shadow-lg mb-6"
                   >
                     <span className="text-[1rem] lg:text-[1.05rem] uppercase leading-tight w-full pr-2">
-                      LO HACEMOS POR TI — $148 TOTAL
+                      <PriceText text="LO HACEMOS POR TI — ~$394~ $148 TOTAL" />
                     </span>
                     <ArrowRight className="w-6 h-6 shrink-0 group-hover:translate-x-1 transition-transform" />
                   </button>

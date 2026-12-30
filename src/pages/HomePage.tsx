@@ -29,6 +29,7 @@ import { PaymentBadges } from "../components/common/PaymentBadges";
 import { PageContainer } from "../components/layout/PageContainer";
 import { ExperienceSection } from "../components/marketing/ExperienceSection";
 import { LaunchPrice } from "../components/marketing/LaunchPrice";
+import { PriceText } from "../components/marketing/PriceText";
 import { LAUNCH_PRICING } from "../components/marketing/pricing";
 import standard1 from "../assets/experience/standard-1.jpg";
 import standard2 from "../assets/experience/standard-2.jpg";
@@ -826,7 +827,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       number: 1,
       icon: Lock,
       title: "Get Access",
-      description: "Purchase the $99 DIY system\n(was $295) and receive immediate\naccess to the launch resources.",
+      description: "Purchase the ~$295~ $99 DIY\nsystem and receive immediate\naccess to the launch resources.",
     },
     {
       number: 2,
@@ -838,7 +839,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       number: 3,
       icon: Rocket,
       title: "Build and Launch",
-      description: "Follow the step-by-step guidance\nto provide the information, service\ndetails, pricing, and branding needed\nfor your booking flow and personalized\nselling page. Prefer additional\nassistance? Add the optional $49\nWe Do It for You upgrade (was $99).",
+      description: "Follow the step-by-step guidance\nto provide the information, service\ndetails, pricing, and branding needed\nfor your booking flow and personalized\nselling page. Prefer additional\nassistance? Add the optional ~$99~ $49\nWe Do It for You upgrade.",
     },
   ];
 
@@ -878,7 +879,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                       {step.title}
                     </h4>
                     <p className="text-[#1a1f71] text-xs sm:text-[13px] leading-relaxed font-medium mt-1 whitespace-pre-line">
-                      {step.description}
+                      <PriceText text={step.description} />
                     </p>
                     {idx === 2 && (
                       <button
@@ -886,7 +887,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                         onClick={openDfyModal}
                         className="mt-3 rounded-lg bg-[#15803d] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#166534]"
                       >
-                        OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $49 (WAS $99)
+                        <PriceText text="OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY ~$99~ $49" />
                       </button>
                     )}
                   </div>
@@ -955,7 +956,7 @@ function FaqSection() {
     {
       question: "Is the $99 really a one-time payment?",
       answer:
-        "Yes. The QuitTheApp DIY system is now $99 (was $295), a one-time payment with no monthly QuitTheApp platform fee. An optional We Do It for You upgrade is available for $49 (was $99). Normal business expenses such as scheduling software, domain registration, payment processing, commercial insurance, licensing, fuel, vehicle maintenance, and other operating costs may still apply.",
+        "Yes. The QuitTheApp DIY system is now ~$295~ $99, a one-time payment with no monthly QuitTheApp platform fee. An optional We Do It for You upgrade is available for ~$99~ $49. Normal business expenses such as scheduling software, domain registration, payment processing, commercial insurance, licensing, fuel, vehicle maintenance, and other operating costs may still apply.",
     },
     {
       question: "Are my personalized selling page and hosting included?",
@@ -1003,7 +1004,7 @@ function FaqSection() {
                     {faq.question}
                   </h4>
                   <p className="text-[#1a1f71] text-[13px] font-medium leading-relaxed">
-                    {faq.answer}
+                    <PriceText text={faq.answer} />
                   </p>
                 </div>
               </div>
@@ -1112,7 +1113,7 @@ function FooterCTASection({
                 className="cursor-pointer w-full bg-gradient-to-b from-[#4ade80] to-[#16a34a] hover:from-[#22c55e] hover:to-[#15803d] text-white font-extrabold py-4 px-6 rounded-lg transition-all shadow-lg shadow-[#16a34a]/20 flex items-center justify-between group text-base sm:text-lg mb-4 min-h-[56px]"
               >
                 <span className="text-center w-full">
-                  START MY BUSINESS — $99
+                  <PriceText text="START MY BUSINESS — ~$295~ $99" />
                 </span>
                 <div className="bg-white rounded-full p-1 ml-4 shrink-0 transition-transform group-hover:translate-x-1">
                   <ArrowRight className="w-5 h-5 text-[#16a34a] stroke-[3]" />
@@ -1123,7 +1124,7 @@ function FooterCTASection({
                 className="cursor-pointer w-full bg-[#0f172a] hover:bg-[#111827] border border-[#39b54a] text-white font-extrabold py-4 px-6 rounded-lg transition-all shadow-lg shadow-[#16a34a]/20 flex items-center justify-between group text-base sm:text-lg mb-4 min-h-[56px]"
               >
                 <span className="text-center w-full">
-                  DO IT FOR ME — $148 TOTAL
+                  <PriceText text="DO IT FOR ME — ~$394~ $148 TOTAL" />
                 </span>
                 <div className="bg-white rounded-full p-1 ml-4 shrink-0 transition-transform group-hover:translate-x-1">
                   <ArrowRight className="w-5 h-5 text-[#16a34a] stroke-[3]" />

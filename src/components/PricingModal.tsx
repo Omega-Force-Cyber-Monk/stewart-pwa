@@ -5,6 +5,7 @@ import { readStorageValue, writeStorageValue, storageKeys } from "../lib/storage
 import { readMarketingOverlayState, setMarketingOverlayState } from "../lib/marketingOverlay";
 import { Loader2, X, Check, AlertTriangle, Rocket, Users, Download, Share, Eye, ZoomIn, ZoomOut } from "lucide-react";
 import { LaunchPrice } from "./marketing/LaunchPrice";
+import { PriceText } from "./marketing/PriceText";
 import { LAUNCH_PRICING } from "./marketing/pricing";
 import { startTrackedCheckout } from "../lib/gtmEvents";
 
@@ -133,7 +134,7 @@ export function PricingModal({
         dfyServiceBadge: "SERVICIO COMPLETO",
         dfyBaseLine: "Kit de Lanzamiento",
         dfyAddonLine: "Mejora Lo Hacemos Por Ti",
-        dfyCheckoutCta: `SÍ, HÁGANLO POR MÍ — ${LAUNCH_PRICING.total} EN TOTAL`,
+        dfyCheckoutCta: `SÍ, HÁGANLO POR MÍ — ~${LAUNCH_PRICING.oldTotal}~ ${LAUNCH_PRICING.total} EN TOTAL`,
         plan2ViewDetails: "Ver Detalles del Paquete Adicional",
         stripeNote:
           "Pago seguro a través de Stripe. No se te cobrará hasta que confirmes en la página siguiente.",
@@ -143,7 +144,7 @@ export function PricingModal({
         totalLabel: "Total hoy:",
         dfyCheckoutTitle: "Finalizar Compra — Mejora Hecha Para Ti",
         dfyCheckoutSubtitle:
-          `Pago único. Kit de Lanzamiento Base (${LAUNCH_PRICING.base}) + Mejora Hecha Para Ti (${LAUNCH_PRICING.addon}).`,
+          `Pago único. Kit de Lanzamiento Base (~${LAUNCH_PRICING.oldBase}~ ${LAUNCH_PRICING.base}) + Mejora Hecha Para Ti (~${LAUNCH_PRICING.oldAddon}~ ${LAUNCH_PRICING.addon}).`,
         dfySwitchPlan: "← Ver todas las opciones de paquetes",
         dfyReturnLink: "Volver a los ejemplos de marketing",
         share: "Compartir",
@@ -198,7 +199,7 @@ export function PricingModal({
         dfyServiceBadge: "FULL SERVICE",
         dfyBaseLine: "Launch Kit",
         dfyAddonLine: "Done For You Upgrade",
-        dfyCheckoutCta: `YES, DO IT FOR ME — ${LAUNCH_PRICING.total} TOTAL`,
+        dfyCheckoutCta: `YES, DO IT FOR ME — ~${LAUNCH_PRICING.oldTotal}~ ${LAUNCH_PRICING.total} TOTAL`,
         plan2ViewDetails: "View Add-on Details",
         stripeNote:
           "Secure payment via Stripe. You won't be charged until you confirm on the next page.",
@@ -208,7 +209,7 @@ export function PricingModal({
         totalLabel: "Total due today:",
         dfyCheckoutTitle: "Done For You Upgrade Checkout",
         dfyCheckoutSubtitle:
-          `One-time payment. Base Launch Kit (${LAUNCH_PRICING.base}) + Done For You Upgrade (${LAUNCH_PRICING.addon}).`,
+          `One-time payment. Base Launch Kit (~${LAUNCH_PRICING.oldBase}~ ${LAUNCH_PRICING.base}) + Done For You Upgrade (~${LAUNCH_PRICING.oldAddon}~ ${LAUNCH_PRICING.addon}).`,
         dfySwitchPlan: "← View all package options",
         dfyReturnLink: "Back to marketing examples",
         share: "Share",
@@ -332,7 +333,7 @@ export function PricingModal({
               {isDfyCheckout ? content.dfyCheckoutTitle : content.title}
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              {isDfyCheckout ? content.dfyCheckoutSubtitle : content.subtitle}
+              <PriceText text={isDfyCheckout ? content.dfyCheckoutSubtitle : content.subtitle} />
             </p>
           </div>
 
@@ -432,7 +433,7 @@ export function PricingModal({
                   ) : (
                     <Rocket className="size-5" />
                   )}
-                  <span>{content.dfyCheckoutCta}</span>
+                  <span><PriceText text={content.dfyCheckoutCta} /></span>
                 </button>
                 <button
                   type="button"

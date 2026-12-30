@@ -31,6 +31,7 @@ import womenLogo from "../assets/logo_women.png";
 import jessicaImage from "../assets/Women_Page_Jessica.jpg";
 import { PaymentBadges } from "../components/common/PaymentBadges";
 import { LaunchPrice } from "../components/marketing/LaunchPrice";
+import { PriceText } from "../components/marketing/PriceText";
 import { LAUNCH_PRICING } from "../components/marketing/pricing";
 import womenHero from "../assets/womenHero.png";
 import { getDfyUpgradeAsset } from "../config/dfyMapping";
@@ -510,7 +511,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
       number: 1,
       icon: Lock,
       title: "Get Access",
-      description: "Purchase the $99 DIY system (was $295) and get instant access to your launch resources.",
+      description: "Purchase the ~$295~ $99 DIY system and get instant access to your launch resources.",
     },
     {
       number: 2,
@@ -522,7 +523,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
       number: 3,
       icon: Rocket,
       title: "Build & Launch",
-      description: "Follow the guided process to create and launch your personalized selling page. Need help? Add the optional $49 We Do It for You upgrade (was $99).",
+      description: "Follow the guided process to create and launch your personalized selling page. Need help? Add the optional ~$99~ $49 We Do It for You upgrade.",
     },
   ];
 
@@ -545,11 +546,11 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
     },
     {
       question: "Is the $99 really a one-time payment?",
-      answer: "Yes. The DIY system is now $99 (was $295), a one-time payment with no monthly platform fees.",
+      answer: "Yes. The DIY system is now ~$295~ $99, a one-time payment with no monthly platform fees.",
     },
     {
       question: "I'm not tech savvy. Can I still do this?",
-      answer: "Absolutely. The system includes step-by-step guidance. If you prefer, you can add the $49 'We Do It for You' upgrade (was $99) for additional setup assistance.",
+      answer: "Absolutely. The system includes step-by-step guidance. If you prefer, you can add the ~$99~ $49 'We Do It for You' upgrade for additional setup assistance.",
     },
     {
       question: "What if it doesn't work for me?",
@@ -600,7 +601,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
                       {step.title}
                     </h4>
                     <p className="text-slate-600 text-[12px] sm:text-[13px] leading-relaxed">
-                      {step.description}
+                      <PriceText text={step.description} />
                     </p>
                     {idx === 2 && (
                       <button
@@ -608,7 +609,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
                         onClick={openDfyModal}
                         className="mt-3 rounded-lg bg-[#f42661] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#d91950]"
                       >
-                        OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $49 (WAS $99)
+                        <PriceText text="OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY ~$99~ $49" />
                       </button>
                     )}
                   </div>
@@ -637,7 +638,7 @@ function HowItWorksAndFaqSection({ openDfyModal }: { openDfyModal: () => void })
                   <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${openFaqIndex === idx ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                     <div className="overflow-hidden">
                       <p className="pr-8 pt-3 text-slate-600 text-[13px] leading-relaxed">
-                        {faq.answer}
+                        <PriceText text={faq.answer} />
                       </p>
                     </div>
                   </div>
@@ -721,7 +722,7 @@ function FooterCTASection({
                   onClick={openPricingModal}
                   className="cursor-pointer bg-[#f42661] hover:bg-[#d91950] text-white font-bold py-4 px-5 rounded-[0.5rem] transition-colors shadow-lg shadow-[#f42661]/20 flex items-center justify-center gap-4 w-full text-base sm:text-lg mb-4 min-h-[56px]"
                 >
-                  <span>START MY BUSINESS — $99</span>
+                  <span><PriceText text="START MY BUSINESS — ~$295~ $99" /></span>
                   <div className="bg-white rounded-full p-1 shrink-0">
                     <ChevronRight className="w-5 h-5 text-[#f42661] stroke-[3]" />
                   </div>
@@ -730,7 +731,7 @@ function FooterCTASection({
                 onClick={openDfyModal}
                 className="cursor-pointer bg-[#0f172a] hover:bg-[#111827] border border-[#f42661] text-white font-bold py-4 px-5 rounded-[0.5rem] transition-colors shadow-lg shadow-[#f42661]/20 flex items-center justify-center gap-4 w-full text-base sm:text-lg mb-4 min-h-[56px]"
               >
-                <span>DO IT FOR ME — $148 TOTAL</span>
+                <span><PriceText text="DO IT FOR ME — ~$394~ $148 TOTAL" /></span>
                 <div className="bg-white rounded-full p-1 shrink-0">
                   <ChevronRight className="w-5 h-5 text-[#f42661] stroke-[3]" />
                 </div>

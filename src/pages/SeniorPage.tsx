@@ -33,6 +33,7 @@ import dougImage from "../assets/50_Doug_L.jpg";
 import naylinImage from "../assets/50_Naylin_H.jpg";
 import { PaymentBadges } from "../components/common/PaymentBadges";
 import { LaunchPrice } from "../components/marketing/LaunchPrice";
+import { PriceText } from "../components/marketing/PriceText";
 import { LAUNCH_PRICING } from "../components/marketing/pricing";
 import seniorHero from "../assets/seniorHero.png";
 import { getDfyUpgradeAsset } from "../config/dfyMapping";
@@ -634,7 +635,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       number: 1,
       icon: Lock,
       title: "Get Access",
-      description: "Purchase the $99 DIY system\n(was $295) and receive immediate\naccess to the launch resources.",
+      description: "Purchase the ~$295~ $99 DIY\nsystem and receive immediate\naccess to the launch resources.",
     },
     {
       number: 2,
@@ -648,7 +649,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
       icon: Rocket,
       title: "Build and Launch",
       description:
-        "Follow the step-by-step guidance\nto create your booking flow and\npersonalized selling page. Want\nhelp getting ready to launch? Add\nthe optional $49 Done For You\nLaunch Upgrade (was $99).",
+        "Follow the step-by-step guidance\nto create your booking flow and\npersonalized selling page. Want\nhelp getting ready to launch? Add\nthe optional ~$99~ $49 Done For\nYou Launch Upgrade.",
     },
   ];
 
@@ -686,7 +687,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                       {step.title}
                     </h4>
                     <p className="text-[#1a1f71] text-xs sm:text-[13px] leading-relaxed font-medium mt-1 whitespace-pre-line">
-                      {step.description}
+                      <PriceText text={step.description} />
                     </p>
                     {idx === 2 && (
                       <button
@@ -694,7 +695,7 @@ function HowItWorksSection({ openDfyModal }: { openDfyModal: () => void }) {
                         onClick={openDfyModal}
                         className="mt-3 rounded-md bg-[#39b54a] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#2e9c3c]"
                       >
-                        OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY $49 (WAS $99)
+                        <PriceText text="OPTIONAL UPGRADE: WE DO IT FOR YOU — ONLY ~$99~ $49" />
                       </button>
                     )}
                   </div>
@@ -755,7 +756,7 @@ function ProvenModelAndFaqSection() {
     },
     {
       question: "Is the $99 really a one-time payment?",
-      answer: "Yes. The QuitTheApp DIY system is now $99 (was $295), a one-time payment with no monthly QuitTheApp platform fee. An optional We Do It for You upgrade is available for $49 (was $99). Normal business expenses such as scheduling software, payment processing, commercial insurance, licensing, fuel, vehicle maintenance, and other operating costs may still apply."
+      answer: "Yes. The QuitTheApp DIY system is now ~$295~ $99, a one-time payment with no monthly QuitTheApp platform fee. An optional We Do It for You upgrade is available for ~$99~ $49. Normal business expenses such as scheduling software, payment processing, commercial insurance, licensing, fuel, vehicle maintenance, and other operating costs may still apply."
     },
     {
       question: "What if I'm not in a major city?",
@@ -813,7 +814,7 @@ function ProvenModelAndFaqSection() {
                   <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${openFaqIndex === idx ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                     <div className="overflow-hidden">
                       <p className="pl-9 pr-4 pt-3 text-slate-600 text-[13px] leading-relaxed">
-                        {faq.answer}
+                        <PriceText text={faq.answer} />
                       </p>
                     </div>
                   </div>
@@ -905,7 +906,7 @@ function FooterCTASection({
                 onClick={openPricingModal}
                 className="cursor-pointer w-full bg-[#39b54a] hover:bg-[#2e9c3c] text-white font-extrabold py-3 px-5 rounded-md transition-colors flex items-center justify-between group text-sm mb-6 min-h-[52px]"
               >
-                <span className="text-center w-full">START MY BUSINESS — $99</span>
+                <span className="text-center w-full"><PriceText text="START MY BUSINESS — ~$295~ $99" /></span>
                 <div className="bg-white rounded-full p-1 ml-3 shrink-0 transition-transform group-hover:translate-x-1">
                   <ArrowRight className="w-4 h-4 text-[#39b54a] stroke-[3]" />
                 </div>
@@ -914,7 +915,7 @@ function FooterCTASection({
                 onClick={openDfyModal}
                 className="cursor-pointer w-full bg-[#0f172a] hover:bg-[#111827] border border-[#39b54a] text-white font-extrabold py-3 px-5 rounded-md transition-colors flex items-center justify-between group text-sm mb-6 min-h-[52px]"
               >
-                <span className="text-center w-full">DO IT FOR ME — $148 TOTAL</span>
+                <span className="text-center w-full"><PriceText text="DO IT FOR ME — ~$394~ $148 TOTAL" /></span>
                 <div className="bg-white rounded-full p-1 ml-3 shrink-0 transition-transform group-hover:translate-x-1">
                   <ArrowRight className="w-4 h-4 text-[#39b54a] stroke-[3]" />
                 </div>
